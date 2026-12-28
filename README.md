@@ -44,7 +44,7 @@ The letters also spell out what I did, in order:
 
 ## Where it was made
 
-I built SOLEMN in twelve days, at home, for an old machine: T37, a BTC-T37 crypto-mining rig I turned into an AI server, with four spare GPUs that were gathering dust (an RTX 3080, an RTX 2070 SUPER and two RTX 2070s). Its CPU is a laptop i3 more than ten years old, it has 8 GB of DDR3 memory, and each GPU gets a single PCIe 2.0 lane.
+I built SOLEMN in twelve days, at home, for an old machine: T37, a BTC-T37 crypto-mining rig I turned into an AI server. Its GPUs are spare cards: two RTX 2070s and an RTX 2070 SUPER that were gathering dust, and an RTX 3080 whose 3D side is broken (any game crashes it) but which still computes fine. It used to run LLMs in my desktop; I moved it to the rig when I saw that the four cards together make 34 GB of VRAM. The CPU is a laptop i3 more than ten years old, there is 8 GB of DDR3 memory, and each GPU gets a single PCIe 2.0 lane.
 
 I couldn't find a model that did the coding, agent and security work I needed on one of those cards; the full model ran across all four. So I cut it down to the sizes I have: 8 GB for a 2070, 10 GB for the 3080, 16 GB for two 8 GB cards together, and 7 GB for my desktop's RTX 3070, which also drives the screen.
 
