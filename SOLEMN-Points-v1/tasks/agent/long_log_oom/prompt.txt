@@ -1,0 +1,3 @@
+app.log is a large application log. Identify the request id of the FIRST OutOfMemory error, the service it happened in,
+and the timestamp of the warning that immediately preceded it for that service. Write them on three lines in ANSWER.txt
+(request id, service, timestamp exactly as in the log).

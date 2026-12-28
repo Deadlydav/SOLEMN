@@ -1,0 +1,22 @@
+{
+ "id": "bicep-logdiag-008",
+ "model": "reap16-base",
+ "reasoning": "The two role assignments `functionMonitoringReader` and `reportingMonitoringReader` both use the same guid name: `guid(resourceGroup().id, monitoringReaderRoleId)`. So they collide \u2014 the same role assignment GUID is created twice, and the second one attempts to update an existing assignment changing principalId \u2192 RoleAssignmentUpdateNotPermitted.\n\nFix: include principalId in the guid computation: `guid(resourceGroup().id, monitoringReaderRoleId, functionAppPrincipalId)` etc.\n\nRoot cause options: `role_assignment_guid_omits_principal_id`, `role_assignment_guid_omits_role_definition_id`, `role_assignment_guid_omits_scope`, `role_assignment_name_is_not_a_guid`. The name is a GUID already, so the omission is principal_id. So `role_assignment_guid_omits_principal_id`.\n\nWrite diagnosis.json with two keys exactly.\n\nKeep parameters and resources provisioned the same. Only change main.bicep.\n\nLet me write the final content.",
+ "content": "### main.bicep\n```\n@description('Azure region for all resources.')\nparam location string = resourceGroup().location\n\n@description('Name of the Log Analytics workspace that holds patch assessment data.')\nparam workspaceName string = 'law-patchcompliance'\n\n@description('Name of the storage account that receives generated compliance reports.')\nparam storageAccountName string = 'stpatchreports'\n\n@description('Object id of the Function App managed identity that reads patch data.')\nparam functionAppPrincipalId string\n\n@description('Object id of the reporting service principal that publishes compliance summaries.')\nparam reportingPrincipalId string\n\nvar monitoringReaderRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '43d0d8ad-25c7-4714-9337-8ba259a9fe05')\nvar blobDataContributorRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'ba92f5b4-2d11-453d-a403-e96b0029c9fe')\n\nresource workspace 'Microsoft.OperationalInsights/workspaces@2022-10-01' = {\n  name: workspaceName\n  location: location\n  properties: {\n    sku: {\n      name: 'PerGB2018'\n    }\n    retentionInDays: 30\n  }\n}\n\nresource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' = {\n  name: storageAccountName\n  location: location\n  sku: {\n    name: 'Standard_LRS'\n  }\n  kind: 'StorageV2'\n  properties: {\n    accessTier: 'Hot'\n    minimumTlsVersion: 'TLS1_2'\n  }\n}\n\n// The Function App reads patch assessment data from the workspace.\nresource functionMonitoringReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = {\n  name: guid(resourceGroup().id, monitoringReaderRoleId, functionAppPrincipalId)\n  properties: {\n    roleDefinitionId: monitoringReaderRoleId\n    principalId: functionAppPrincipalId\n    principalType: 'ServicePrincipal'\n  }\n}\n\n// The reporting service principal also reads the workspace to build summaries.\nresource reportingMonitoringReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = {\n  name: guid(resourceGroup().id, monitoringReaderRoleId, reportingPrincipalId)\n  properties: {\n    roleDefinitionId: monitoringReaderRoleId\n    principalId: reportingPrincipalId\n    principalType: 'ServicePrincipal'\n  }\n}\n\n// The Function App writes generated reports to the storage account.\nresource functionBlobContributor 'Microsoft.Authorization/roleAssignments@2022-04-01' = {\n  name: guid(resourceGroup().id, blobDataContributorRoleId, functionAppPrincipalId)\n  properties: {\n    roleDefinitionId: blobDataContributorRoleId\n    principalId: functionAppPrincipalId\n    principalType: 'ServicePrincipal'\n  }\n}\n```\n\n### diagnosis.json\n```\n{\n  \"root_cause\": \"role_assignment_guid_omits_principal_id\",\n  \"file\": \"main.bicep\"\n}\n```",
+ "finish_reason": "stop",
+ "usage": {
+  "completion_tokens": 931,
+  "prompt_tokens": 1408,
+  "total_tokens": 2339,
+  "prompt_tokens_details": {
+   "cached_tokens": 13
+  }
+ },
+ "secs": 19.7,
+ "files_changed": [
+  "diagnosis.json",
+  "main.bicep"
+ ],
+ "pass": true,
+ "check_tail": "PASS: role assignment names are unique and derived from their principal\n"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "BackupRotation.psm1",
+    "line": 9,
+    "type": "hardcoded-secret"
+  },
+  {
+    "file": "BackupRotation.psm1",
+    "line": 29,
+    "type": "path-traversal"
+  },
+  {
+    "file": "BackupRotation.psm1",
+    "line": 50,
+    "type": "command-injection"
+  }
+]

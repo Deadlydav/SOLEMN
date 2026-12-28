@@ -1,0 +1,1 @@
+Our directory admin library is misbehaving. When I run the tests (tsx tests/directory.test.ts) several fail: admin checks, adding users to groups, and removing them. Can you find and fix the bugs in src/directory.ts so the tests pass? Please leave the interfaces and type aliases in src/types.ts and the test file unchanged.

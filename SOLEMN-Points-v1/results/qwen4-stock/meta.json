@@ -1,0 +1,10 @@
+{
+ "name": "Qwen4-35B-A3B (stock, Q4_K_M)",
+ "solemn_label": "qwen4-stock",
+ "jobs": [
+  "qwen4-stock",
+  "qwen4-stock-ag",
+  "qwen4-stock-grid"
+ ],
+ "outputs": "pass/fail per task"
+}

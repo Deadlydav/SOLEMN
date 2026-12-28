@@ -1,0 +1,10 @@
+{
+ "name": "SOLEMN-8G",
+ "solemn_label": "m1pub-base",
+ "jobs": [
+  "m1pub-base",
+  "m1pub-base-grid",
+  "m1pub-base-r2"
+ ],
+ "outputs": "full"
+}

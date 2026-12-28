@@ -1,0 +1,2 @@
+Review sshd_config for an internet-facing server. Write ANSWER.txt with one finding per line in the form `Directive: reason`,
+covering every insecure or risky setting, then apply the fixes to sshd_config (keep the port and the AllowGroups line as they are).

@@ -1,0 +1,11 @@
+{
+ "id": "java-refactor-003",
+ "lang": "java",
+ "type": "refactor",
+ "topic": "generics",
+ "domain": "backup and file rotation",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

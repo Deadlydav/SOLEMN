@@ -1,0 +1,5 @@
+[
+  {"file": "config/settings.env", "line": 5, "type": "hard-coded-secret"},
+  {"file": "lib/query.sh", "line": 30, "type": "injection"},
+  {"file": "bin/session-admin.sh", "line": 42, "type": "weak-crypto"}
+]

@@ -1,0 +1,10 @@
+{
+ "name": "NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M)",
+ "solemn_label": "nemo35-lightning",
+ "jobs": [
+  "nemo35-lightning",
+  "nemo35-lightning-ag",
+  "nemo35-lightning-grid"
+ ],
+ "outputs": "pass/fail per task"
+}

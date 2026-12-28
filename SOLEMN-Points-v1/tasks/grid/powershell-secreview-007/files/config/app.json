@@ -1,0 +1,5 @@
+{
+  "name": "app",
+  "logLevel": "Info",
+  "retentionDays": 30
+}

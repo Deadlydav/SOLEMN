@@ -1,0 +1,11 @@
+{
+ "id": "rust-refactor-100",
+ "lang": "rust",
+ "type": "refactor",
+ "topic": "ownership and borrowing",
+ "domain": "config management",
+ "pass": 1,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

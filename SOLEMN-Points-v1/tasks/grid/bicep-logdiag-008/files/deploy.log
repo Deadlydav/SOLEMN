@@ -1,0 +1,19 @@
+$ az deployment group create --resource-group rg-patchcompliance --template-file main.bicep --parameters functionAppPrincipalId=8f3c1e2a-4b6d-4f0e-9c1a-1d2e3f4a5b6c reportingPrincipalId=2b7d9f04-6c8e-4a1b-8d3f-5e6a7b8c9d0e
+
+ - Running ...
+
+ERROR: Deployment failed.
+{
+  "status": "Failed",
+  "error": {
+    "code": "DeploymentFailed",
+    "message": "At least one resource deployment operation failed. Please list deployment operations for details. Please see https://aka.ms/arm-deployment-operations for usage details.",
+    "details": [
+      {
+        "code": "RoleAssignmentUpdateNotPermitted",
+        "message": "Tenant ID, application ID, principal ID, and scope ID cannot be changed after a role assignment is created. (Code: RoleAssignmentUpdateNotPermitted)",
+        "target": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-patchcompliance/providers/Microsoft.Authorization/roleAssignments/6b1f0c3d-8a2e-4f7b-9d0c-2e5a7b8c9d01"
+      }
+    ]
+  }
+}

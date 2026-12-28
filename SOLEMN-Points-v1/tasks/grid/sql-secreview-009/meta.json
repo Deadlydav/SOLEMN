@@ -1,0 +1,11 @@
+{
+ "id": "sql-secreview-009",
+ "lang": "sql",
+ "type": "secreview",
+ "topic": "schema migration",
+ "domain": "metrics dashboard",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

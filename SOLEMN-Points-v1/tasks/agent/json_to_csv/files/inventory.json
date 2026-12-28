@@ -1,0 +1,580 @@
+[
+ {
+  "site": "rouyn",
+  "racks": [
+   {
+    "id": "ROU-R0",
+    "devices": [
+     {
+      "host": "rou-0-0",
+      "type": "firewall",
+      "fw": "7.5",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "rou-0-1",
+      "type": "switch",
+      "fw": "7.2",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "rou-0-2",
+      "type": "pdu",
+      "fw": "3.8",
+      "eol": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "ROU-R1",
+    "devices": [
+     {
+      "host": "rou-1-0",
+      "type": "switch",
+      "fw": "4.3",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "rou-1-1",
+      "type": "server",
+      "fw": "3.14",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "rou-1-2",
+      "type": "firewall",
+      "fw": "3.11",
+      "eol": "2025-06-30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "site": "valdor",
+  "racks": [
+   {
+    "id": "VAL-R0",
+    "devices": [
+     {
+      "host": "val-0-0",
+      "type": "firewall",
+      "fw": "5.7",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "val-0-1",
+      "type": "server",
+      "fw": "5.15",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "val-0-2",
+      "type": "server",
+      "fw": "6.13",
+      "eol": "2027-03-31"
+     }
+    ]
+   },
+   {
+    "id": "VAL-R1",
+    "devices": [
+     {
+      "host": "val-1-0",
+      "type": "switch",
+      "fw": "9.15",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "val-1-1",
+      "type": "pdu",
+      "fw": "7.16",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "val-1-2",
+      "type": "pdu",
+      "fw": "5.9",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "val-1-3",
+      "type": "switch",
+      "fw": "4.11",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "val-1-4",
+      "type": "pdu",
+      "fw": "8.1",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "val-1-5",
+      "type": "server",
+      "fw": "2.13",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "val-1-6",
+      "type": "switch",
+      "fw": "7.15",
+      "eol": null
+     }
+    ]
+   },
+   {
+    "id": "VAL-R2",
+    "devices": [
+     {
+      "host": "val-2-0",
+      "type": "switch",
+      "fw": "3.10",
+      "eol": null
+     },
+     {
+      "host": "val-2-1",
+      "type": "server",
+      "fw": "9.12",
+      "eol": "2027-03-31"
+     }
+    ]
+   },
+   {
+    "id": "VAL-R3",
+    "devices": [
+     {
+      "host": "val-3-0",
+      "type": "switch",
+      "fw": "3.13",
+      "eol": null
+     },
+     {
+      "host": "val-3-1",
+      "type": "firewall",
+      "fw": "2.2",
+      "eol": null
+     },
+     {
+      "host": "val-3-2",
+      "type": "pdu",
+      "fw": "2.6",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "val-3-3",
+      "type": "switch",
+      "fw": "4.20",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "val-3-4",
+      "type": "server",
+      "fw": "8.15",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "val-3-5",
+      "type": "server",
+      "fw": "1.0",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "val-3-6",
+      "type": "pdu",
+      "fw": "3.1",
+      "eol": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "site": "amos",
+  "racks": [
+   {
+    "id": "AMO-R0",
+    "devices": [
+     {
+      "host": "amo-0-0",
+      "type": "firewall",
+      "fw": "4.20",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "amo-0-1",
+      "type": "server",
+      "fw": "5.16",
+      "eol": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "AMO-R1",
+    "devices": [
+     {
+      "host": "amo-1-0",
+      "type": "pdu",
+      "fw": "8.17",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "amo-1-1",
+      "type": "firewall",
+      "fw": "4.18",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "amo-1-2",
+      "type": "server",
+      "fw": "9.18",
+      "eol": "2025-06-30"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "site": "laSarre",
+  "racks": [
+   {
+    "id": "LAS-R0",
+    "devices": [
+     {
+      "host": "laS-0-0",
+      "type": "switch",
+      "fw": "4.5",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-0-1",
+      "type": "switch",
+      "fw": "7.0",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "laS-0-2",
+      "type": "firewall",
+      "fw": "4.0",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-0-3",
+      "type": "firewall",
+      "fw": "1.2",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "laS-0-4",
+      "type": "pdu",
+      "fw": "2.9",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-0-5",
+      "type": "server",
+      "fw": "2.4",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-0-6",
+      "type": "server",
+      "fw": "7.18",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "laS-0-7",
+      "type": "server",
+      "fw": "8.3",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-0-8",
+      "type": "switch",
+      "fw": "2.4",
+      "eol": "2025-06-30"
+     }
+    ]
+   },
+   {
+    "id": "LAS-R1",
+    "devices": [
+     {
+      "host": "laS-1-0",
+      "type": "server",
+      "fw": "6.8",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "laS-1-1",
+      "type": "pdu",
+      "fw": "4.12",
+      "eol": null
+     },
+     {
+      "host": "laS-1-2",
+      "type": "pdu",
+      "fw": "1.7",
+      "eol": null
+     },
+     {
+      "host": "laS-1-3",
+      "type": "pdu",
+      "fw": "4.18",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-1-4",
+      "type": "switch",
+      "fw": "8.11",
+      "eol": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "LAS-R2",
+    "devices": [
+     {
+      "host": "laS-2-0",
+      "type": "firewall",
+      "fw": "9.15",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "laS-2-1",
+      "type": "firewall",
+      "fw": "3.8",
+      "eol": null
+     },
+     {
+      "host": "laS-2-2",
+      "type": "switch",
+      "fw": "4.20",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-2-3",
+      "type": "firewall",
+      "fw": "1.15",
+      "eol": null
+     }
+    ]
+   },
+   {
+    "id": "LAS-R3",
+    "devices": [
+     {
+      "host": "laS-3-0",
+      "type": "firewall",
+      "fw": "3.15",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "laS-3-1",
+      "type": "firewall",
+      "fw": "5.1",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "laS-3-2",
+      "type": "firewall",
+      "fw": "6.8",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "laS-3-3",
+      "type": "firewall",
+      "fw": "1.12",
+      "eol": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "LAS-R4",
+    "devices": [
+     {
+      "host": "laS-4-0",
+      "type": "pdu",
+      "fw": "6.6",
+      "eol": null
+     },
+     {
+      "host": "laS-4-1",
+      "type": "firewall",
+      "fw": "8.12",
+      "eol": null
+     },
+     {
+      "host": "laS-4-2",
+      "type": "server",
+      "fw": "6.19",
+      "eol": "2027-03-31"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "site": "malartic",
+  "racks": [
+   {
+    "id": "MAL-R0",
+    "devices": [
+     {
+      "host": "mal-0-0",
+      "type": "server",
+      "fw": "9.1",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "mal-0-1",
+      "type": "firewall",
+      "fw": "8.7",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "mal-0-2",
+      "type": "pdu",
+      "fw": "6.18",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-0-3",
+      "type": "firewall",
+      "fw": "6.3",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "mal-0-4",
+      "type": "pdu",
+      "fw": "2.10",
+      "eol": "2027-03-31"
+     }
+    ]
+   },
+   {
+    "id": "MAL-R1",
+    "devices": [
+     {
+      "host": "mal-1-0",
+      "type": "firewall",
+      "fw": "5.1",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-1-1",
+      "type": "server",
+      "fw": "1.13",
+      "eol": null
+     },
+     {
+      "host": "mal-1-2",
+      "type": "switch",
+      "fw": "6.3",
+      "eol": "2026-12-31"
+     },
+     {
+      "host": "mal-1-3",
+      "type": "server",
+      "fw": "2.15",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "mal-1-4",
+      "type": "switch",
+      "fw": "8.10",
+      "eol": null
+     },
+     {
+      "host": "mal-1-5",
+      "type": "server",
+      "fw": "8.18",
+      "eol": null
+     },
+     {
+      "host": "mal-1-6",
+      "type": "pdu",
+      "fw": "8.14",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-1-7",
+      "type": "pdu",
+      "fw": "9.17",
+      "eol": "2026-12-31"
+     }
+    ]
+   },
+   {
+    "id": "MAL-R2",
+    "devices": [
+     {
+      "host": "mal-2-0",
+      "type": "server",
+      "fw": "2.15",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-2-1",
+      "type": "server",
+      "fw": "8.8",
+      "eol": null
+     }
+    ]
+   },
+   {
+    "id": "MAL-R3",
+    "devices": [
+     {
+      "host": "mal-3-0",
+      "type": "server",
+      "fw": "5.18",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-3-1",
+      "type": "server",
+      "fw": "3.16",
+      "eol": "2025-06-30"
+     },
+     {
+      "host": "mal-3-2",
+      "type": "firewall",
+      "fw": "9.16",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-3-3",
+      "type": "firewall",
+      "fw": "2.4",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-3-4",
+      "type": "switch",
+      "fw": "2.4",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-3-5",
+      "type": "switch",
+      "fw": "9.4",
+      "eol": null
+     },
+     {
+      "host": "mal-3-6",
+      "type": "switch",
+      "fw": "3.15",
+      "eol": "2027-03-31"
+     },
+     {
+      "host": "mal-3-7",
+      "type": "firewall",
+      "fw": "2.18",
+      "eol": "2025-06-30"
+     }
+    ]
+   }
+  ]
+ }
+]

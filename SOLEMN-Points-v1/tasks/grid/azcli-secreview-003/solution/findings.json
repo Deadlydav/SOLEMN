@@ -1,0 +1,5 @@
+[
+  {"file": "lib/auth.sh", "line": 5, "type": "hard-coded-secret"},
+  {"file": "lib/orders.sh", "line": 15, "type": "missing-authz"},
+  {"file": "shop.sh", "line": 32, "type": "secret-in-logs"}
+]

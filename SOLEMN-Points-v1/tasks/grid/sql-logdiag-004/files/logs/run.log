@@ -1,0 +1,7 @@
+2025-01-15 10:23:45 INFO Starting job processor
+2025-01-15 10:23:45 INFO Processing job 1 for drone 1
+2025-01-15 10:23:45 INFO Processing job 2 for drone 2
+Traceback (most recent call last):
+  File "/app/process_jobs.py", line 18, in process
+    cur.execute(
+sqlite3.IntegrityError: CHECK constraint failed: altitude_m > 0

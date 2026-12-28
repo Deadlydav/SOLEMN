@@ -1,0 +1,11 @@
+{
+ "id": "powershell-secreview-007",
+ "lang": "powershell",
+ "type": "secreview",
+ "topic": "Pester tests",
+ "domain": "config management",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

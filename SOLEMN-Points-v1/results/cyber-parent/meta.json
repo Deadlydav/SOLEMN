@@ -1,0 +1,10 @@
+{
+ "name": "Qwen4-35B-A3B-Cyber (unpruned parent, Q4_K_M)",
+ "solemn_label": "cyber-parent",
+ "jobs": [
+  "cyber-parent",
+  "cyber-parent-ag",
+  "cyber-parent-grid"
+ ],
+ "outputs": "pass/fail per task"
+}

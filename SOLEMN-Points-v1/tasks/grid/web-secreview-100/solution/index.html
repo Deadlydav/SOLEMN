@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Client Onboarding</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Client Onboarding</h1>
+    <form id="onboarding-form" novalidate>
+      <fieldset>
+        <legend>Company details</legend>
+        <label for="company">Company name</label>
+        <input id="company" name="company" type="text" autocomplete="organization" required>
+
+        <label for="contact">Primary contact</label>
+        <input id="contact" name="contact" type="text" autocomplete="name" required>
+
+        <label for="email">Contact email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Account</legend>
+        <label for="plan">Plan</label>
+        <select id="plan" name="plan">
+          <option value="starter">Starter</option>
+          <option value="growth">Growth</option>
+        </select>
+        <p class="hint">Your account role is assigned by the onboarding team.</p>
+      </fieldset>
+
+      <button type="submit">Create account</button>
+    </form>
+
+    <section id="preview" aria-live="polite"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

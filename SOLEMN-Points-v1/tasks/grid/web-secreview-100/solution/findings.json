@@ -1,0 +1,5 @@
+[
+  { "file": "app.js", "line": 15, "type": "xss" },
+  { "file": "app.js", "line": 2, "type": "hardcoded_secret" },
+  { "file": "index.html", "line": 32, "type": "insecure_default" }
+]

@@ -1,0 +1,5 @@
+[
+  { "file": "src/configStore.ts", "line": 8, "type": "path_traversal" },
+  { "file": "src/auth.ts", "line": 1, "type": "hardcoded_secret" },
+  { "file": "src/server.ts", "line": 35, "type": "missing_authorization" }
+]

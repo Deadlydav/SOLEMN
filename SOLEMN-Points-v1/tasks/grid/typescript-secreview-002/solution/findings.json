@@ -1,0 +1,5 @@
+[
+  { "file": "src/commands.ts", "line": 10, "type": "unsafe_deserialization" },
+  { "file": "src/commands.ts", "line": 27, "type": "path_traversal" },
+  { "file": "src/commands.ts", "line": 33, "type": "missing_authz" }
+]

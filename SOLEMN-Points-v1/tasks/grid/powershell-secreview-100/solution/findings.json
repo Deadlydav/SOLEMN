@@ -1,0 +1,5 @@
+[
+  {"file": "AuthSession.psm1", "line": 4, "type": "hardcoded-secret"},
+  {"file": "AuthSession.psm1", "line": 19, "type": "weak-crypto"},
+  {"file": "AuthSession.psm1", "line": 72, "type": "missing-authz"}
+]

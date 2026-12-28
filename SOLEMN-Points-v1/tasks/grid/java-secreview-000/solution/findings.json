@@ -1,0 +1,5 @@
+[
+  {"file": "src/pipeline/ExportService.java", "line": 15, "type": "hardcoded_secret"},
+  {"file": "src/pipeline/ExportService.java", "line": 25, "type": "path_traversal"},
+  {"file": "src/pipeline/CsvCodec.java", "line": 16, "type": "csv_injection"}
+]

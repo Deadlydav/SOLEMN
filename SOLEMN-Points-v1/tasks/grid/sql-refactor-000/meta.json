@@ -1,0 +1,11 @@
+{
+ "id": "sql-refactor-000",
+ "lang": "sql",
+ "type": "refactor",
+ "topic": "joins (inner/left) and aggregation",
+ "domain": "backup and file rotation",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

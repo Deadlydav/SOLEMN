@@ -1,0 +1,5 @@
+[
+  {"file": "src/dashboard/Config.java", "line": 4, "type": "hardcoded_secret"},
+  {"file": "src/dashboard/ReportService.java", "line": 16, "type": "path_traversal"},
+  {"file": "src/dashboard/DashboardRenderer.java", "line": 6, "type": "xss"}
+]

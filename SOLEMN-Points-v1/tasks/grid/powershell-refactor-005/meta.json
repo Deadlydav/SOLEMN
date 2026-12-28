@@ -1,0 +1,11 @@
+{
+ "id": "powershell-refactor-005",
+ "lang": "powershell",
+ "type": "refactor",
+ "topic": "string formatting and regex",
+ "domain": "invoice and tax calculation",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

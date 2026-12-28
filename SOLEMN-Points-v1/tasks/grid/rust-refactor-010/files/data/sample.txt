@@ -1,0 +1,6 @@
+# Client onboarding submission
+name: Grace Hopper
+email: grace@navy.example
+company: Naval Systems
+employees: 120
+notes: Wants SSO enabled

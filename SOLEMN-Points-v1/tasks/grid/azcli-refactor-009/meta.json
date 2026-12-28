@@ -1,0 +1,11 @@
+{
+ "id": "azcli-refactor-009",
+ "lang": "azcli",
+ "type": "refactor",
+ "topic": "az deployment group create with parameters",
+ "domain": "REST API for a todo/notes app",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

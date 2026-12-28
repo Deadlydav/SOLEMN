@@ -1,0 +1,400 @@
+{"src":"10.98.158.137","sport":7103,"note":"v1.2.3.4 is a version"}
+version 1.3.5.1 deployed; 999.1.1.1 is not an IP
+{"src":"10.82.67.117","sport":58021,"note":"v1.2.3.4 is a version"}
+conn ok 10.21.70.16:64361 rtt=21ms
+version 1.9.8.6 deployed; 999.1.1.1 is not an IP
+{"src":"10.62.22.170","sport":24526,"note":"v1.2.3.4 is a version"}
+version 1.2.3.1 deployed; 999.1.1.1 is not an IP
+version 1.8.9.1 deployed; 999.1.1.1 is not an IP
+version 1.5.8.0 deployed; 999.1.1.1 is not an IP
+version 1.9.7.4 deployed; 999.1.1.1 is not an IP
+version 1.7.9.8 deployed; 999.1.1.1 is not an IP
+conn ok 10.134.7.95:49646 rtt=58ms
+version 1.4.0.0 deployed; 999.1.1.1 is not an IP
+conn ok 10.183.9.252:38501 rtt=34ms
+version 1.9.4.1 deployed; 999.1.1.1 is not an IP
+{"src":"10.179.167.225","sport":48383,"note":"v1.2.3.4 is a version"}
+{"src":"10.112.228.40","sport":57087,"note":"v1.2.3.4 is a version"}
+conn ok 10.6.12.142:48431 rtt=61ms
+version 1.9.8.3 deployed; 999.1.1.1 is not an IP
+denied from 10.186.112.212 port 37705 (rule 12)
+denied from 10.147.97.170 port 64894 (rule 12)
+version 1.3.0.9 deployed; 999.1.1.1 is not an IP
+conn ok 10.83.246.166:6776 rtt=89ms
+conn ok 10.172.240.49:4957 rtt=70ms
+denied from 10.203.90.186 port 3104 (rule 12)
+conn ok 10.102.150.9:45055 rtt=32ms
+conn ok 10.187.213.254:22861 rtt=52ms
+{"src":"10.224.122.19","sport":10025,"note":"v1.2.3.4 is a version"}
+version 1.4.6.6 deployed; 999.1.1.1 is not an IP
+version 1.2.1.5 deployed; 999.1.1.1 is not an IP
+conn ok 10.117.101.211:56579 rtt=90ms
+denied from 10.146.230.154 port 15114 (rule 12)
+{"src":"10.39.46.173","sport":31311,"note":"v1.2.3.4 is a version"}
+{"src":"10.62.34.126","sport":18308,"note":"v1.2.3.4 is a version"}
+conn ok 10.153.124.107:55816 rtt=76ms
+version 1.7.9.8 deployed; 999.1.1.1 is not an IP
+denied from 10.97.157.21 port 39500 (rule 12)
+conn ok 10.37.245.106:9490 rtt=33ms
+conn ok 10.62.132.73:53218 rtt=59ms
+{"src":"10.151.236.249","sport":35151,"note":"v1.2.3.4 is a version"}
+conn ok 10.2.77.41:40734 rtt=46ms
+version 1.0.0.2 deployed; 999.1.1.1 is not an IP
+conn ok 10.229.182.109:44744 rtt=68ms
+conn ok 10.141.3.57:44669 rtt=74ms
+conn ok 10.27.156.161:30387 rtt=55ms
+version 1.3.0.4 deployed; 999.1.1.1 is not an IP
+version 1.0.1.6 deployed; 999.1.1.1 is not an IP
+denied from 10.178.232.113 port 55928 (rule 12)
+denied from 10.35.153.245 port 24746 (rule 12)
+denied from 10.197.171.202 port 34597 (rule 12)
+version 1.1.3.9 deployed; 999.1.1.1 is not an IP
+conn ok 10.9.249.116:44114 rtt=45ms
+conn ok 10.183.183.253:50475 rtt=89ms
+{"src":"10.121.25.252","sport":27,"note":"v1.2.3.4 is a version"}
+conn ok 10.149.231.185:27474 rtt=13ms
+version 1.0.7.1 deployed; 999.1.1.1 is not an IP
+{"src":"10.54.23.12","sport":34969,"note":"v1.2.3.4 is a version"}
+{"src":"10.110.78.50","sport":49425,"note":"v1.2.3.4 is a version"}
+version 1.7.4.0 deployed; 999.1.1.1 is not an IP
+denied from 10.199.13.201 port 36473 (rule 12)
+conn ok 10.224.29.224:36563 rtt=22ms
+conn ok 10.209.160.160:37686 rtt=65ms
+version 1.8.4.2 deployed; 999.1.1.1 is not an IP
+version 1.8.4.8 deployed; 999.1.1.1 is not an IP
+version 1.4.3.5 deployed; 999.1.1.1 is not an IP
+denied from 10.92.71.236 port 24701 (rule 12)
+denied from 10.107.39.144 port 17821 (rule 12)
+{"src":"10.22.20.131","sport":31425,"note":"v1.2.3.4 is a version"}
+denied from 10.54.63.186 port 62703 (rule 12)
+{"src":"10.95.47.145","sport":64905,"note":"v1.2.3.4 is a version"}
+version 1.2.5.8 deployed; 999.1.1.1 is not an IP
+denied from 10.230.111.111 port 22207 (rule 12)
+version 1.2.6.3 deployed; 999.1.1.1 is not an IP
+version 1.4.9.0 deployed; 999.1.1.1 is not an IP
+{"src":"10.231.166.69","sport":62747,"note":"v1.2.3.4 is a version"}
+{"src":"10.75.199.142","sport":28643,"note":"v1.2.3.4 is a version"}
+{"src":"10.158.85.101","sport":50339,"note":"v1.2.3.4 is a version"}
+denied from 10.9.215.103 port 40152 (rule 12)
+denied from 10.5.35.27 port 41184 (rule 12)
+{"src":"10.4.41.209","sport":47298,"note":"v1.2.3.4 is a version"}
+{"src":"10.210.120.36","sport":40388,"note":"v1.2.3.4 is a version"}
+denied from 10.244.229.229 port 52716 (rule 12)
+conn ok 10.173.100.113:64386 rtt=46ms
+conn ok 10.130.132.62:30227 rtt=44ms
+version 1.0.1.3 deployed; 999.1.1.1 is not an IP
+conn ok 10.158.11.177:39211 rtt=67ms
+conn ok 10.192.127.105:43024 rtt=3ms
+conn ok 10.70.71.254:44809 rtt=31ms
+{"src":"10.52.157.133","sport":25999,"note":"v1.2.3.4 is a version"}
+version 1.2.1.9 deployed; 999.1.1.1 is not an IP
+denied from 10.174.29.162 port 18916 (rule 12)
+version 1.8.1.1 deployed; 999.1.1.1 is not an IP
+{"src":"10.179.3.212","sport":44355,"note":"v1.2.3.4 is a version"}
+denied from 10.127.30.74 port 26333 (rule 12)
+version 1.4.7.9 deployed; 999.1.1.1 is not an IP
+denied from 10.212.133.200 port 28326 (rule 12)
+version 1.9.2.6 deployed; 999.1.1.1 is not an IP
+{"src":"10.244.196.76","sport":35331,"note":"v1.2.3.4 is a version"}
+version 1.1.8.2 deployed; 999.1.1.1 is not an IP
+version 1.3.3.9 deployed; 999.1.1.1 is not an IP
+version 1.5.9.7 deployed; 999.1.1.1 is not an IP
+conn ok 10.123.167.141:21990 rtt=31ms
+denied from 10.181.163.87 port 59578 (rule 12)
+denied from 10.98.68.192 port 36808 (rule 12)
+{"src":"10.139.91.246","sport":40508,"note":"v1.2.3.4 is a version"}
+version 1.9.0.8 deployed; 999.1.1.1 is not an IP
+conn ok 10.141.98.179:20615 rtt=90ms
+{"src":"10.80.85.75","sport":8482,"note":"v1.2.3.4 is a version"}
+conn ok 10.36.202.131:34327 rtt=59ms
+{"src":"10.44.62.68","sport":54294,"note":"v1.2.3.4 is a version"}
+denied from 10.219.97.113 port 29808 (rule 12)
+version 1.5.6.2 deployed; 999.1.1.1 is not an IP
+denied from 10.185.173.97 port 60866 (rule 12)
+{"src":"10.210.46.225","sport":4616,"note":"v1.2.3.4 is a version"}
+denied from 10.105.165.136 port 4114 (rule 12)
+conn ok 10.1.21.95:13117 rtt=83ms
+version 1.3.6.4 deployed; 999.1.1.1 is not an IP
+version 1.2.5.6 deployed; 999.1.1.1 is not an IP
+version 1.1.3.0 deployed; 999.1.1.1 is not an IP
+{"src":"10.236.155.193","sport":31068,"note":"v1.2.3.4 is a version"}
+denied from 10.52.223.134 port 35917 (rule 12)
+denied from 10.235.180.82 port 10860 (rule 12)
+conn ok 10.238.27.60:5084 rtt=26ms
+conn ok 10.119.241.6:35658 rtt=52ms
+{"src":"10.105.224.224","sport":10409,"note":"v1.2.3.4 is a version"}
+version 1.9.9.4 deployed; 999.1.1.1 is not an IP
+conn ok 10.14.47.55:54354 rtt=21ms
+conn ok 10.204.112.164:65382 rtt=8ms
+{"src":"10.236.194.210","sport":58324,"note":"v1.2.3.4 is a version"}
+denied from 10.159.115.251 port 55255 (rule 12)
+conn ok 10.108.90.63:8810 rtt=61ms
+conn ok 10.112.195.7:51029 rtt=80ms
+version 1.8.2.8 deployed; 999.1.1.1 is not an IP
+{"src":"10.71.69.24","sport":36180,"note":"v1.2.3.4 is a version"}
+{"src":"10.210.117.93","sport":9421,"note":"v1.2.3.4 is a version"}
+version 1.7.4.1 deployed; 999.1.1.1 is not an IP
+{"src":"10.240.221.47","sport":57085,"note":"v1.2.3.4 is a version"}
+denied from 10.158.238.186 port 8710 (rule 12)
+{"src":"10.94.42.53","sport":59848,"note":"v1.2.3.4 is a version"}
+version 1.9.0.1 deployed; 999.1.1.1 is not an IP
+conn ok 10.87.124.2:49400 rtt=78ms
+{"src":"10.76.167.26","sport":12104,"note":"v1.2.3.4 is a version"}
+conn ok 10.55.77.169:7164 rtt=83ms
+conn ok 10.242.131.112:33693 rtt=81ms
+denied from 10.4.8.155 port 23312 (rule 12)
+denied from 10.2.22.143 port 38060 (rule 12)
+version 1.0.4.4 deployed; 999.1.1.1 is not an IP
+conn ok 10.201.27.183:54055 rtt=49ms
+conn ok 10.216.70.17:43631 rtt=18ms
+version 1.9.1.7 deployed; 999.1.1.1 is not an IP
+{"src":"10.95.13.197","sport":1143,"note":"v1.2.3.4 is a version"}
+denied from 10.146.153.54 port 7880 (rule 12)
+denied from 10.50.63.53 port 17018 (rule 12)
+denied from 10.137.183.143 port 34830 (rule 12)
+conn ok 10.121.127.34:40668 rtt=5ms
+version 1.9.6.1 deployed; 999.1.1.1 is not an IP
+denied from 10.124.112.233 port 34006 (rule 12)
+version 1.2.0.8 deployed; 999.1.1.1 is not an IP
+conn ok 10.179.250.42:31253 rtt=14ms
+conn ok 10.22.55.119:17378 rtt=34ms
+version 1.8.1.3 deployed; 999.1.1.1 is not an IP
+denied from 10.117.117.201 port 57028 (rule 12)
+conn ok 10.218.96.160:41494 rtt=5ms
+conn ok 10.231.83.6:18228 rtt=13ms
+{"src":"10.145.92.61","sport":33923,"note":"v1.2.3.4 is a version"}
+denied from 10.63.4.116 port 63159 (rule 12)
+version 1.4.1.2 deployed; 999.1.1.1 is not an IP
+{"src":"10.243.115.113","sport":53379,"note":"v1.2.3.4 is a version"}
+version 1.5.2.6 deployed; 999.1.1.1 is not an IP
+version 1.6.9.6 deployed; 999.1.1.1 is not an IP
+conn ok 10.18.70.238:18157 rtt=41ms
+version 1.5.1.7 deployed; 999.1.1.1 is not an IP
+denied from 10.33.21.67 port 47796 (rule 12)
+{"src":"10.40.144.219","sport":46812,"note":"v1.2.3.4 is a version"}
+{"src":"10.253.87.52","sport":48674,"note":"v1.2.3.4 is a version"}
+version 1.4.1.4 deployed; 999.1.1.1 is not an IP
+{"src":"10.80.206.45","sport":29548,"note":"v1.2.3.4 is a version"}
+version 1.9.7.0 deployed; 999.1.1.1 is not an IP
+{"src":"10.54.63.194","sport":12392,"note":"v1.2.3.4 is a version"}
+{"src":"10.13.118.101","sport":44077,"note":"v1.2.3.4 is a version"}
+conn ok 10.20.143.44:41412 rtt=63ms
+version 1.3.7.8 deployed; 999.1.1.1 is not an IP
+conn ok 10.162.176.241:21434 rtt=45ms
+{"src":"10.119.109.167","sport":48020,"note":"v1.2.3.4 is a version"}
+conn ok 10.182.8.138:8284 rtt=9ms
+version 1.9.9.2 deployed; 999.1.1.1 is not an IP
+{"src":"10.122.10.20","sport":36727,"note":"v1.2.3.4 is a version"}
+version 1.7.4.7 deployed; 999.1.1.1 is not an IP
+denied from 10.168.232.45 port 19734 (rule 12)
+conn ok 10.4.50.72:36357 rtt=35ms
+{"src":"10.54.196.61","sport":47568,"note":"v1.2.3.4 is a version"}
+{"src":"10.55.219.30","sport":58033,"note":"v1.2.3.4 is a version"}
+conn ok 10.79.140.187:60648 rtt=26ms
+version 1.3.6.8 deployed; 999.1.1.1 is not an IP
+conn ok 10.237.160.129:22773 rtt=14ms
+conn ok 10.192.167.4:1357 rtt=36ms
+conn ok 10.192.147.232:34820 rtt=88ms
+denied from 10.237.160.28 port 56894 (rule 12)
+version 1.7.7.8 deployed; 999.1.1.1 is not an IP
+{"src":"10.71.109.181","sport":53013,"note":"v1.2.3.4 is a version"}
+{"src":"10.185.242.70","sport":8356,"note":"v1.2.3.4 is a version"}
+conn ok 10.113.188.180:24416 rtt=79ms
+denied from 10.61.81.194 port 55457 (rule 12)
+conn ok 10.208.16.148:5893 rtt=40ms
+conn ok 10.119.7.70:14299 rtt=7ms
+conn ok 10.228.126.91:25131 rtt=56ms
+version 1.1.3.6 deployed; 999.1.1.1 is not an IP
+conn ok 10.149.255.150:56048 rtt=62ms
+conn ok 10.122.252.187:52845 rtt=46ms
+{"src":"10.249.151.234","sport":61048,"note":"v1.2.3.4 is a version"}
+version 1.5.0.7 deployed; 999.1.1.1 is not an IP
+{"src":"10.202.66.253","sport":56392,"note":"v1.2.3.4 is a version"}
+version 1.1.2.3 deployed; 999.1.1.1 is not an IP
+conn ok 10.250.122.74:30277 rtt=14ms
+denied from 10.164.19.65 port 8485 (rule 12)
+version 1.6.4.4 deployed; 999.1.1.1 is not an IP
+{"src":"10.128.125.72","sport":10777,"note":"v1.2.3.4 is a version"}
+denied from 10.141.137.12 port 8290 (rule 12)
+conn ok 10.129.122.32:4835 rtt=79ms
+denied from 10.61.215.226 port 2786 (rule 12)
+conn ok 10.240.170.85:37308 rtt=10ms
+{"src":"10.153.126.191","sport":45148,"note":"v1.2.3.4 is a version"}
+version 1.0.5.4 deployed; 999.1.1.1 is not an IP
+denied from 10.85.185.166 port 3863 (rule 12)
+{"src":"10.26.194.228","sport":59605,"note":"v1.2.3.4 is a version"}
+conn ok 10.224.2.241:3871 rtt=84ms
+conn ok 10.214.166.184:4656 rtt=69ms
+conn ok 10.214.223.81:51565 rtt=53ms
+version 1.0.3.7 deployed; 999.1.1.1 is not an IP
+{"src":"10.21.227.29","sport":34147,"note":"v1.2.3.4 is a version"}
+conn ok 10.131.189.218:1957 rtt=24ms
+denied from 10.154.137.167 port 13505 (rule 12)
+denied from 10.6.209.114 port 47697 (rule 12)
+conn ok 10.212.120.124:30874 rtt=39ms
+version 1.4.5.4 deployed; 999.1.1.1 is not an IP
+version 1.7.6.2 deployed; 999.1.1.1 is not an IP
+version 1.7.5.8 deployed; 999.1.1.1 is not an IP
+{"src":"10.193.212.190","sport":52474,"note":"v1.2.3.4 is a version"}
+version 1.9.2.7 deployed; 999.1.1.1 is not an IP
+conn ok 10.17.41.99:49963 rtt=87ms
+denied from 10.233.124.75 port 14914 (rule 12)
+conn ok 10.121.1.233:54302 rtt=66ms
+denied from 10.238.149.129 port 9612 (rule 12)
+conn ok 10.232.99.76:2795 rtt=49ms
+version 1.5.1.0 deployed; 999.1.1.1 is not an IP
+denied from 10.166.54.117 port 5381 (rule 12)
+version 1.6.2.0 deployed; 999.1.1.1 is not an IP
+denied from 10.214.69.114 port 1909 (rule 12)
+{"src":"10.105.242.20","sport":24173,"note":"v1.2.3.4 is a version"}
+{"src":"10.209.34.123","sport":21229,"note":"v1.2.3.4 is a version"}
+conn ok 10.24.104.119:64996 rtt=2ms
+{"src":"10.228.31.240","sport":15888,"note":"v1.2.3.4 is a version"}
+conn ok 10.247.194.237:23360 rtt=45ms
+{"src":"10.173.196.86","sport":27054,"note":"v1.2.3.4 is a version"}
+{"src":"10.47.196.42","sport":15246,"note":"v1.2.3.4 is a version"}
+version 1.1.1.0 deployed; 999.1.1.1 is not an IP
+{"src":"10.194.231.125","sport":62170,"note":"v1.2.3.4 is a version"}
+version 1.2.8.9 deployed; 999.1.1.1 is not an IP
+version 1.5.6.9 deployed; 999.1.1.1 is not an IP
+denied from 10.177.123.1 port 53969 (rule 12)
+conn ok 10.118.58.11:47227 rtt=1ms
+denied from 10.115.245.151 port 51066 (rule 12)
+{"src":"10.187.144.220","sport":27785,"note":"v1.2.3.4 is a version"}
+version 1.5.3.8 deployed; 999.1.1.1 is not an IP
+{"src":"10.31.33.8","sport":13006,"note":"v1.2.3.4 is a version"}
+{"src":"10.93.175.93","sport":12982,"note":"v1.2.3.4 is a version"}
+conn ok 10.0.161.80:23548 rtt=70ms
+conn ok 10.90.148.206:60157 rtt=9ms
+version 1.2.0.7 deployed; 999.1.1.1 is not an IP
+denied from 10.50.147.124 port 10769 (rule 12)
+version 1.5.2.3 deployed; 999.1.1.1 is not an IP
+denied from 10.243.242.87 port 6479 (rule 12)
+{"src":"10.229.214.62","sport":62554,"note":"v1.2.3.4 is a version"}
+conn ok 10.172.99.162:5717 rtt=17ms
+version 1.4.3.9 deployed; 999.1.1.1 is not an IP
+{"src":"10.129.25.229","sport":51349,"note":"v1.2.3.4 is a version"}
+denied from 10.149.194.91 port 33126 (rule 12)
+{"src":"10.198.168.15","sport":56441,"note":"v1.2.3.4 is a version"}
+{"src":"10.120.228.165","sport":41944,"note":"v1.2.3.4 is a version"}
+version 1.5.6.6 deployed; 999.1.1.1 is not an IP
+denied from 10.177.11.95 port 42667 (rule 12)
+{"src":"10.29.227.217","sport":19693,"note":"v1.2.3.4 is a version"}
+{"src":"10.247.125.197","sport":63473,"note":"v1.2.3.4 is a version"}
+version 1.1.3.0 deployed; 999.1.1.1 is not an IP
+conn ok 10.169.51.25:6717 rtt=14ms
+conn ok 10.75.107.224:57133 rtt=56ms
+conn ok 10.239.227.53:8578 rtt=60ms
+conn ok 10.133.117.123:59746 rtt=61ms
+conn ok 10.0.253.96:47243 rtt=8ms
+version 1.1.7.0 deployed; 999.1.1.1 is not an IP
+{"src":"10.208.200.195","sport":42433,"note":"v1.2.3.4 is a version"}
+conn ok 10.94.145.90:7061 rtt=10ms
+version 1.2.6.4 deployed; 999.1.1.1 is not an IP
+{"src":"10.192.39.138","sport":29026,"note":"v1.2.3.4 is a version"}
+{"src":"10.94.191.170","sport":13564,"note":"v1.2.3.4 is a version"}
+version 1.2.2.9 deployed; 999.1.1.1 is not an IP
+denied from 10.216.232.228 port 6594 (rule 12)
+version 1.2.9.4 deployed; 999.1.1.1 is not an IP
+version 1.4.6.4 deployed; 999.1.1.1 is not an IP
+{"src":"10.175.156.74","sport":48078,"note":"v1.2.3.4 is a version"}
+version 1.5.9.8 deployed; 999.1.1.1 is not an IP
+version 1.1.7.4 deployed; 999.1.1.1 is not an IP
+conn ok 10.239.83.245:47723 rtt=89ms
+version 1.8.6.3 deployed; 999.1.1.1 is not an IP
+version 1.6.4.2 deployed; 999.1.1.1 is not an IP
+{"src":"10.143.78.40","sport":17457,"note":"v1.2.3.4 is a version"}
+conn ok 10.154.235.113:46487 rtt=53ms
+{"src":"10.76.56.200","sport":11393,"note":"v1.2.3.4 is a version"}
+conn ok 10.234.201.92:58885 rtt=81ms
+conn ok 10.51.253.13:60365 rtt=54ms
+conn ok 10.135.83.234:28610 rtt=11ms
+{"src":"10.33.95.13","sport":55894,"note":"v1.2.3.4 is a version"}
+conn ok 10.62.185.48:9036 rtt=30ms
+version 1.8.2.1 deployed; 999.1.1.1 is not an IP
+denied from 10.184.120.204 port 46984 (rule 12)
+version 1.6.0.7 deployed; 999.1.1.1 is not an IP
+{"src":"10.104.134.171","sport":26846,"note":"v1.2.3.4 is a version"}
+{"src":"10.161.112.235","sport":29546,"note":"v1.2.3.4 is a version"}
+version 1.7.8.1 deployed; 999.1.1.1 is not an IP
+{"src":"10.40.31.35","sport":22628,"note":"v1.2.3.4 is a version"}
+conn ok 10.175.201.78:13852 rtt=20ms
+{"src":"10.20.210.36","sport":5295,"note":"v1.2.3.4 is a version"}
+version 1.4.4.1 deployed; 999.1.1.1 is not an IP
+conn ok 10.29.111.137:36738 rtt=50ms
+denied from 10.143.223.106 port 38028 (rule 12)
+version 1.7.7.3 deployed; 999.1.1.1 is not an IP
+version 1.2.7.7 deployed; 999.1.1.1 is not an IP
+version 1.3.2.1 deployed; 999.1.1.1 is not an IP
+version 1.2.8.1 deployed; 999.1.1.1 is not an IP
+denied from 10.165.124.216 port 20615 (rule 12)
+denied from 10.118.244.156 port 24734 (rule 12)
+version 1.0.9.4 deployed; 999.1.1.1 is not an IP
+version 1.8.4.7 deployed; 999.1.1.1 is not an IP
+version 1.5.5.8 deployed; 999.1.1.1 is not an IP
+conn ok 10.166.154.125:21720 rtt=50ms
+denied from 10.133.21.105 port 65400 (rule 12)
+denied from 10.76.21.177 port 33777 (rule 12)
+{"src":"10.20.198.107","sport":25200,"note":"v1.2.3.4 is a version"}
+{"src":"10.68.74.196","sport":33765,"note":"v1.2.3.4 is a version"}
+conn ok 10.5.67.120:9320 rtt=19ms
+version 1.6.3.2 deployed; 999.1.1.1 is not an IP
+version 1.9.6.3 deployed; 999.1.1.1 is not an IP
+version 1.3.6.6 deployed; 999.1.1.1 is not an IP
+{"src":"10.113.157.89","sport":40612,"note":"v1.2.3.4 is a version"}
+{"src":"10.213.209.154","sport":32055,"note":"v1.2.3.4 is a version"}
+{"src":"10.70.168.177","sport":61222,"note":"v1.2.3.4 is a version"}
+denied from 10.69.94.212 port 39470 (rule 12)
+denied from 10.90.226.127 port 2225 (rule 12)
+version 1.0.1.1 deployed; 999.1.1.1 is not an IP
+denied from 10.29.47.197 port 51389 (rule 12)
+version 1.8.9.6 deployed; 999.1.1.1 is not an IP
+denied from 10.13.189.26 port 42053 (rule 12)
+version 1.8.4.3 deployed; 999.1.1.1 is not an IP
+conn ok 10.26.101.4:35930 rtt=70ms
+conn ok 10.171.3.115:51540 rtt=18ms
+version 1.6.5.6 deployed; 999.1.1.1 is not an IP
+version 1.6.9.2 deployed; 999.1.1.1 is not an IP
+denied from 10.83.38.2 port 53468 (rule 12)
+version 1.5.1.1 deployed; 999.1.1.1 is not an IP
+{"src":"10.247.168.250","sport":26751,"note":"v1.2.3.4 is a version"}
+{"src":"10.149.2.233","sport":43494,"note":"v1.2.3.4 is a version"}
+denied from 10.147.222.170 port 38194 (rule 12)
+version 1.3.2.3 deployed; 999.1.1.1 is not an IP
+denied from 10.122.111.42 port 36281 (rule 12)
+conn ok 10.74.246.242:18071 rtt=3ms
+denied from 10.0.33.31 port 52388 (rule 12)
+conn ok 10.106.152.209:11815 rtt=67ms
+version 1.2.7.3 deployed; 999.1.1.1 is not an IP
+{"src":"10.171.130.46","sport":11819,"note":"v1.2.3.4 is a version"}
+denied from 10.80.43.208 port 1042 (rule 12)
+version 1.9.5.5 deployed; 999.1.1.1 is not an IP
+version 1.9.5.8 deployed; 999.1.1.1 is not an IP
+version 1.7.8.6 deployed; 999.1.1.1 is not an IP
+denied from 10.53.57.251 port 37065 (rule 12)
+version 1.4.9.0 deployed; 999.1.1.1 is not an IP
+{"src":"10.82.66.37","sport":13255,"note":"v1.2.3.4 is a version"}
+conn ok 10.239.72.56:48169 rtt=81ms
+version 1.3.8.1 deployed; 999.1.1.1 is not an IP
+version 1.0.2.5 deployed; 999.1.1.1 is not an IP
+{"src":"10.156.175.15","sport":12243,"note":"v1.2.3.4 is a version"}
+{"src":"10.147.145.128","sport":42011,"note":"v1.2.3.4 is a version"}
+conn ok 10.91.148.34:43746 rtt=25ms
+{"src":"10.46.54.115","sport":60308,"note":"v1.2.3.4 is a version"}
+conn ok 10.61.132.146:43977 rtt=10ms
+denied from 10.180.93.180 port 22637 (rule 12)
+version 1.5.3.8 deployed; 999.1.1.1 is not an IP
+{"src":"10.212.188.229","sport":59657,"note":"v1.2.3.4 is a version"}
+denied from 10.172.246.186 port 60031 (rule 12)
+{"src":"10.156.105.118","sport":54058,"note":"v1.2.3.4 is a version"}
+conn ok 10.91.172.234:879 rtt=49ms
+version 1.7.4.8 deployed; 999.1.1.1 is not an IP
+conn ok 10.184.121.81:31953 rtt=27ms
+version 1.8.9.6 deployed; 999.1.1.1 is not an IP
+version 1.3.2.9 deployed; 999.1.1.1 is not an IP
+version 1.1.0.7 deployed; 999.1.1.1 is not an IP
+version 1.3.1.3 deployed; 999.1.1.1 is not an IP
+{"src":"10.235.198.90","sport":20779,"note":"v1.2.3.4 is a version"}
+denied from 10.156.54.211 port 12855 (rule 12)
+version 1.5.8.6 deployed; 999.1.1.1 is not an IP
+denied from 10.199.43.24 port 33892 (rule 12)

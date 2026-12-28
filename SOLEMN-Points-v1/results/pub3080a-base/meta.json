@@ -1,0 +1,10 @@
+{
+ "name": "SOLEMN-10G",
+ "solemn_label": "pub3080a-base",
+ "jobs": [
+  "pub3080a-base",
+  "pub3080a-base-ag",
+  "pub3080a-base-grid"
+ ],
+ "outputs": "full"
+}

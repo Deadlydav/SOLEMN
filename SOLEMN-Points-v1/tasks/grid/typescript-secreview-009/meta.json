@@ -1,0 +1,11 @@
+{
+ "id": "typescript-secreview-009",
+ "lang": "typescript",
+ "type": "secreview",
+ "topic": "Express-style request handler (no network)",
+ "domain": "config management",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

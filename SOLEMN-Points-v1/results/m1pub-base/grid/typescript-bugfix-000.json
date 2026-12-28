@@ -1,0 +1,21 @@
+{
+ "id": "typescript-bugfix-000",
+ "model": "m1pub-base",
+ "reasoning": "Let me analyze the bugs.\n\nBugs in src/directory.ts:\n\n1. `isAdmin`: returns true for \"member\" too. Should be `user.role === \"admin\"`.\n\n2. `addUserToGroup`: `const group = this.groups.get(groupId);` then `group.members.push(userId)` \u2014 if group is undefined, throws. Need to check `if (!group) return false;`.\n\n3. `removeUserFromGroup`: `if (idx <= 0) return false;` should be `if (idx < 0) return false;`. First member index 0 fails.\n\nSo only src/directory.ts changes. Let me write the full file.\n\nLet me double-check the test for addUserToGroup with unknown group: d.addUserToGroup(\"u1\", \"missing\") \u2192 user exists, group undefined \u2192 return false. Good.\n\nAlso, should we guard user not found \u2014 already returns false.\n\nWrite final content.\n\nAlso maybe process.exit isn't relevant. Keep everything else unchanged.\n\nI'll produce the full file content of src/directory.ts.",
+ "content": "### src/directory.ts\n```\nimport { Group, GroupId, Role, User, UserId } from \"./types\";\n\nexport class Directory {\n  private users = new Map<UserId, User>();\n  private groups = new Map<GroupId, Group>();\n\n  addUser(user: User): void {\n    this.users.set(user.id, user);\n  }\n\n  addGroup(group: Group): void {\n    this.groups.set(group.id, group);\n  }\n\n  getUser(id: UserId): User | undefined {\n    return this.users.get(id);\n  }\n\n  getGroup(id: GroupId): Group | undefined {\n    return this.groups.get(id);\n  }\n\n  hasRole(id: UserId, role: Role): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === role;\n  }\n\n  isAdmin(id: UserId): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === \"admin\";\n  }\n\n  addUserToGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    if (!user) return false;\n    const group = this.groups.get(groupId);\n    if (!group) return false;\n    if (!group.members.includes(userId)) {\n      group.members.push(userId);\n    }\n    if (!user.groups.includes(groupId)) {\n      user.groups.push(groupId);\n    }\n    return true;\n  }\n\n  removeUserFromGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    const group = this.groups.get(groupId);\n    if (!user || !group) return false;\n    const idx = group.members.indexOf(userId);\n    if (idx < 0) return false;\n    group.members.splice(idx, 1);\n    const gidx = user.groups.indexOf(groupId);\n    if (gidx >= 0) user.groups.splice(gidx, 1);\n    return true;\n  }\n\n  listMembers(groupId: GroupId): UserId[] {\n    const group = this.groups.get(groupId);\n    if (!group) return [];\n    return group.members.slice();\n  }\n\n  getGroupsOfUser(userId: UserId): GroupId[] {\n    const user = this.users.get(userId);\n    if (!user) return [];\n    return user.groups.slice();\n  }\n}\n```\n\nThree bugs, all in `src/directory.ts`:\n\n1. **`isAdmin`** counted `\"member\"` as an admin \u2014 it now checks only `role === \"admin\"`.\n2. **`addUserToGroup`** dereferenced `group.members` before confirming the group exists (a throw on unknown ids, rather than `false`) \u2014 it now returns `false` when either the user or the group is missing, and skips a duplicate push.\n3. **`removeUserFromGroup`** used `idx <= 0`, so removing the member at index 0 silently \"failed\" \u2014 it now uses `idx < 0`.\n\n`src/types.ts` and `tests/directory.test.ts` are untouched.",
+ "finish_reason": "stop",
+ "usage": {
+  "completion_tokens": 921,
+  "prompt_tokens": 1334,
+  "total_tokens": 2255,
+  "prompt_tokens_details": {
+   "cached_tokens": 13
+  }
+ },
+ "secs": 24.0,
+ "files_changed": [
+  "src/directory.ts"
+ ],
+ "pass": true,
+ "check_tail": "ok - isAdmin only for admin role\nok - addUserToGroup rejects unknown ids\nok - addUserToGroup keeps both sides in sync\nok - removeUserFromGroup removes the first member\nok - removeUserFromGroup is false when not a member\nok - listMembers on unknown group is empty\nall hidden checks passed\n"
+}

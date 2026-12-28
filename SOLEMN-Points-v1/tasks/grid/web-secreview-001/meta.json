@@ -1,0 +1,11 @@
+{
+ "id": "web-secreview-001",
+ "lang": "web",
+ "type": "secreview",
+ "topic": "CSS layout (flexbox and grid)",
+ "domain": "IT helpdesk ticketing",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

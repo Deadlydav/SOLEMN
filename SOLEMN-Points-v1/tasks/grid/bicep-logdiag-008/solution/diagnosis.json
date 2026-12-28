@@ -1,0 +1,4 @@
+{
+  "root_cause": "role_assignment_guid_omits_principal_id",
+  "file": "main.bicep"
+}

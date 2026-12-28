@@ -1,0 +1,54 @@
+:root {
+  --row-height: 40px;
+  --border-color: #eee;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 16px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 16px;
+}
+
+.list {
+  display: grid;
+  grid-auto-rows: var(--row-height);
+}
+
+.backup-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cell {
+  line-height: var(--row-height);
+}
+
+.cell.name {
+  flex: 1 1 auto;
+  padding-left: 8px;
+}
+
+.cell.size {
+  flex: 0 0 220px;
+}
+
+.cell.date {
+  flex: 0 0 180px;
+}

@@ -1,0 +1,21 @@
+{
+ "id": "typescript-bugfix-000",
+ "model": "m1pub7-base",
+ "reasoning": "Let me analyze the bugs in src/directory.ts:\n\n1. `isAdmin` returns true for \"admin\" OR \"member\" \u2014 test expects u2 (member) to be false. Should only be true for \"admin\".\n\n2. `addUserToGroup`: `const group = this.groups.get(groupId);` \u2014 doesn't check if group exists; then `group.members.push(userId)` would throw on undefined. Test: addUserToGroup(\"u1\", \"missing\") should return false. Need to check `if (!user || !group) return false;`.\n\n3. `removeUserFromGroup`: `if (idx <= 0) return false;` \u2014 indexOf returns 0 for first member; should be `if (idx === -1)`. Test removes \"u1\" which is first member \u2014 expects true and remaining [\"u2\"].\n\nLet me write the fixes.\n\nNote also: addUserToGroup should push to group.members and user.groups. Both sides linking works after fix.\n\nLet me produce the final file content.\n\nAlso should I keep everything else unchanged? Yes, only src/directory.ts changed.\n\nNote: there's a potential issue with `removeUserFromGroup` \u2014 after fix, splice works. Also fine.\n\nDouble-check test \"addUserToGroup links both sides\": addUserToGroup(\"u1\",\"g1\") true, listMembers g1 = [\"u1\"], getGroupsOfUser u1 = [\"g1\"]. With the fix, group exists so push userId to group.members and push groupId to user.groups. Good.\n\nTest \"removeUserFromGroup handles first member\": adds u1 and u2 to g1, then remove u1 \u2192 group.members.splice(idx,1) with idx=0 removes u1 \u2192 listMembers [\"u2\"]. Good.\n\nisAdmin: u1 admin \u2192 true; u2 member \u2192 false. Fixed: `return user.role === \"admin\";`\n\nLet me output the file.",
+ "content": "### src/directory.ts\n```ts\nimport { Group, GroupId, Role, User, UserId } from \"./types\";\n\nexport class Directory {\n  private users = new Map<UserId, User>();\n  private groups = new Map<GroupId, Group>();\n\n  addUser(user: User): void {\n    this.users.set(user.id, user);\n  }\n\n  addGroup(group: Group): void {\n    this.groups.set(group.id, group);\n  }\n\n  getUser(id: UserId): User | undefined {\n    return this.users.get(id);\n  }\n\n  getGroup(id: GroupId): Group | undefined {\n    return this.groups.get(id);\n  }\n\n  hasRole(id: UserId, role: Role): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === role;\n  }\n\n  isAdmin(id: UserId): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === \"admin\";\n  }\n\n  addUserToGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    if (!user) return false;\n    const group = this.groups.get(groupId);\n    if (!group) return false;\n    if (!group.members.includes(userId)) {\n      group.members.push(userId);\n    }\n    if (!user.groups.includes(groupId)) {\n      user.groups.push(groupId);\n    }\n    return true;\n  }\n\n  removeUserFromGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    const group = this.groups.get(groupId);\n    if (!user || !group) return false;\n    const idx = group.members.indexOf(userId);\n    if (idx === -1) return false;\n    group.members.splice(idx, 1);\n    const gidx = user.groups.indexOf(groupId);\n    if (gidx >= 0) user.groups.splice(gidx, 1);\n    return true;\n  }\n\n  listMembers(groupId: GroupId): UserId[] {\n    const group = this.groups.get(groupId);\n    if (!group) return [];\n    return group.members.slice();\n  }\n\n  getGroupsOfUser(userId: UserId): GroupId[] {\n    const user = this.users.get(userId);\n    if (!user) return [];\n    return user.groups.slice();\n  }\n}\n```",
+ "finish_reason": "stop",
+ "usage": {
+  "completion_tokens": 946,
+  "prompt_tokens": 1334,
+  "total_tokens": 2280,
+  "prompt_tokens_details": {
+   "cached_tokens": 13
+  }
+ },
+ "secs": 24.8,
+ "files_changed": [
+  "src/directory.ts"
+ ],
+ "pass": true,
+ "check_tail": "ok - isAdmin only for admin role\nok - addUserToGroup rejects unknown ids\nok - addUserToGroup keeps both sides in sync\nok - removeUserFromGroup removes the first member\nok - removeUserFromGroup is false when not a member\nok - listMembers on unknown group is empty\nall hidden checks passed\n"
+}

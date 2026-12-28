@@ -1,0 +1,58 @@
+/* Backup dashboard styles */
+.dashboard {
+  width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard .panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 16px;
+}
+
+.dashboard .panel .list {
+  position: relative;
+  height: 400px;
+}
+
+.dashboard .panel .list .backup-row {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  border-bottom: 1px solid #eee;
+}
+
+.dashboard .panel .list .backup-row .cell {
+  float: left;
+  line-height: 40px;
+}
+
+.dashboard .panel .list .backup-row .cell.name {
+  width: 137px;
+  padding-left: 8px;
+}
+
+.dashboard .panel .list .backup-row .cell.size {
+  width: 220px;
+}
+
+.dashboard .panel .list .backup-row .cell.date {
+  width: 180px;
+}
+
+/* duplicated block */
+.dashboard .panel .list .backup-row {
+  left: 0;
+  width: 100%;
+  height: 40px;
+  border-bottom: 1px solid #eee;
+}
+
+.dashboard .panel .list .backup-row:nth-child(1) { top: 0; }
+.dashboard .panel .list .backup-row:nth-child(2) { top: 40px; }
+.dashboard .panel .list .backup-row:nth-child(3) { top: 80px; }
+.dashboard .panel .list .backup-row:nth-child(4) { top: 120px; }
+.dashboard .panel .list .backup-row:nth-child(5) { top: 160px; }

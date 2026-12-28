@@ -1,0 +1,10 @@
+{
+ "name": "SOLEMN-16G",
+ "solemn_label": "reap16-base",
+ "jobs": [
+  "reap16-base",
+  "reap16-base-ag",
+  "reap16-base-grid"
+ ],
+ "outputs": "full"
+}

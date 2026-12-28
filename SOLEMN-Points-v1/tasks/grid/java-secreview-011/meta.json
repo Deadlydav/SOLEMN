@@ -1,0 +1,11 @@
+{
+ "id": "java-secreview-011",
+ "lang": "java",
+ "type": "secreview",
+ "topic": "unit tests with a plain main() test runner",
+ "domain": "metrics dashboard",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

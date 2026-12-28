@@ -1,0 +1,11 @@
+{
+ "id": "web-secreview-009",
+ "lang": "web",
+ "type": "secreview",
+ "topic": "XSS-safe rendering (textContent vs innerHTML)",
+ "domain": "web form for client onboarding",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

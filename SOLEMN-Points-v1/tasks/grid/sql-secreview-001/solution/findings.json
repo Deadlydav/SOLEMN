@@ -1,0 +1,5 @@
+[
+  {"file": "app.py", "line": 32, "type": "sql_injection"},
+  {"file": "seed.sql", "line": 7, "type": "hard_coded_secret"},
+  {"file": "app.py", "line": 40, "type": "missing_authz"}
+]

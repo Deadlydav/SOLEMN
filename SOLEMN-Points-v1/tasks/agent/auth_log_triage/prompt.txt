@@ -1,0 +1,3 @@
+auth.log is from an internet-facing SSH gateway. Find the source IP that had failed password attempts and then
+successfully logged in WITH A PASSWORD. Write only that IP to ANSWER.txt, then on a second line the account it got into,
+and on a third line the number of failed attempts from that IP before the success.

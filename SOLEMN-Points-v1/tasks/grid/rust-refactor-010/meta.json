@@ -1,0 +1,11 @@
+{
+ "id": "rust-refactor-010",
+ "lang": "rust",
+ "type": "refactor",
+ "topic": "std::fs and std::io",
+ "domain": "web form for client onboarding",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "logging",
+  "logLevel": "Warning",
+  "sinks": [ "file", "console" ]
+}

@@ -1,0 +1,345 @@
+{
+ "protocol": "SOLEMN Points v1",
+ "public_half": {
+  "Muse Glimmer 1.5 30B (INT4)": {
+   "name": "Muse Glimmer 1.5 30B (INT4)",
+   "points": 83.8,
+   "ci": [
+    78.6,
+    89.0
+   ],
+   "complete": true,
+   "agent": 0.979,
+   "agent_runs": 6,
+   "he": 0.957,
+   "grid": 0.529,
+   "grid_done": 34,
+   "rank": 1,
+   "vs_leader": "leader"
+  },
+  "SOLEMN-8G (thinking budget 8192)": {
+   "name": "SOLEMN-8G (thinking budget 8192)",
+   "points": 78.8,
+   "ci": [
+    73.4,
+    84.6
+   ],
+   "complete": true,
+   "agent": 0.958,
+   "agent_runs": 6,
+   "he": 0.848,
+   "grid": 0.5,
+   "grid_done": 34,
+   "rank": 2,
+   "vs_leader": "behind",
+   "diff_ci": [
+    0.0,
+    10.0
+   ]
+  },
+  "Qwen4-35B-A3B (stock, Q4_K_M)": {
+   "name": "Qwen4-35B-A3B (stock, Q4_K_M)",
+   "points": 78.2,
+   "ci": [
+    73.5,
+    83.3
+   ],
+   "complete": true,
+   "agent": 1.0,
+   "agent_runs": 6,
+   "he": 0.921,
+   "grid": 0.353,
+   "grid_done": 34,
+   "rank": 3,
+   "vs_leader": "behind",
+   "diff_ci": [
+    0.3,
+    11.2
+   ]
+  },
+  "Qwen4-35B-A3B-Cyber (unpruned parent, Q4_K_M)": {
+   "name": "Qwen4-35B-A3B-Cyber (unpruned parent, Q4_K_M)",
+   "points": 77.1,
+   "ci": [
+    72.6,
+    82.1
+   ],
+   "complete": true,
+   "agent": 1.0,
+   "agent_runs": 6,
+   "he": 0.915,
+   "grid": 0.324,
+   "grid_done": 34,
+   "rank": 4,
+   "vs_leader": "behind",
+   "diff_ci": [
+    1.5,
+    11.5
+   ]
+  },
+  "SOLEMN-16G": {
+   "name": "SOLEMN-16G",
+   "points": 76.2,
+   "ci": [
+    70.8,
+    81.7
+   ],
+   "complete": true,
+   "agent": 0.938,
+   "agent_runs": 6,
+   "he": 0.848,
+   "grid": 0.441,
+   "grid_done": 34,
+   "rank": 5,
+   "vs_leader": "behind",
+   "diff_ci": [
+    3.3,
+    12.3
+   ]
+  },
+  "SOLEMN-8G + DPO1 adapter": {
+   "name": "SOLEMN-8G + DPO1 adapter",
+   "points": 74.0,
+   "ci": [
+    67.5,
+    80.4
+   ],
+   "complete": true,
+   "agent": 0.896,
+   "agent_runs": 6,
+   "he": 0.86,
+   "grid": 0.412,
+   "grid_done": 34,
+   "rank": 6,
+   "vs_leader": "behind",
+   "diff_ci": [
+    2.9,
+    16.6
+   ]
+  },
+  "SOLEMN-8G": {
+   "name": "SOLEMN-8G",
+   "points": 72.7,
+   "ci": [
+    66.3,
+    79.0
+   ],
+   "complete": true,
+   "agent": 0.917,
+   "agent_runs": 6,
+   "he": 0.848,
+   "grid": 0.353,
+   "grid_done": 34,
+   "rank": 7,
+   "vs_leader": "behind",
+   "diff_ci": [
+    6.2,
+    16.6
+   ]
+  },
+  "SOLEMN-10G": {
+   "name": "SOLEMN-10G",
+   "points": 71.3,
+   "ci": [
+    66.7,
+    76.4
+   ],
+   "complete": true,
+   "agent": 0.979,
+   "agent_runs": 6,
+   "he": 0.835,
+   "grid": 0.235,
+   "grid_done": 34,
+   "rank": 8,
+   "vs_leader": "behind",
+   "diff_ci": [
+    6.1,
+    18.7
+   ]
+  },
+  "SOLEMN-7G": {
+   "name": "SOLEMN-7G",
+   "points": 69.1,
+   "ci": [
+    63.5,
+    75.1
+   ],
+   "complete": true,
+   "agent": 0.917,
+   "agent_runs": 6,
+   "he": 0.787,
+   "grid": 0.294,
+   "grid_done": 34,
+   "rank": 9,
+   "vs_leader": "behind",
+   "diff_ci": [
+    8.8,
+    20.9
+   ]
+  },
+  "NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M)": {
+   "name": "NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M)",
+   "points": 68.6,
+   "ci": [
+    65.2,
+    72.4
+   ],
+   "complete": true,
+   "agent": 0.958,
+   "agent_runs": 6,
+   "he": 0.921,
+   "grid": 0.088,
+   "grid_done": 34,
+   "rank": 10,
+   "vs_leader": "behind",
+   "diff_ci": [
+    9.9,
+    20.7
+   ]
+  }
+ },
+ "all_questions": {
+  "Muse Glimmer 1.5 30B (INT4)": {
+   "points": 82.1,
+   "ci": [
+    78.8,
+    85.6
+   ]
+  },
+  "Qwen4-35B-A3B (stock, Q4_K_M)": {
+   "points": 77.3,
+   "ci": [
+    73.7,
+    80.9
+   ]
+  },
+  "SOLEMN-8G (thinking budget 8192)": {
+   "points": 76.4,
+   "ci": [
+    72.5,
+    80.2
+   ]
+  },
+  "Qwen4-35B-A3B-Cyber (unpruned parent, Q4_K_M)": {
+   "points": 76.3,
+   "ci": [
+    72.3,
+    80.2
+   ]
+  },
+  "SOLEMN-16G": {
+   "points": 75.2,
+   "ci": [
+    71.5,
+    79.5
+   ]
+  },
+  "SOLEMN-8G + DPO1 adapter": {
+   "points": 74.9,
+   "ci": [
+    70.8,
+    79.1
+   ]
+  },
+  "SOLEMN-10G": {
+   "points": 74.4,
+   "ci": [
+    70.3,
+    78.2
+   ]
+  },
+  "SOLEMN-8G": {
+   "points": 72.5,
+   "ci": [
+    67.7,
+    76.9
+   ]
+  },
+  "SOLEMN-7G": {
+   "points": 69.4,
+   "ci": [
+    64.3,
+    74.0
+   ]
+  },
+  "NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M)": {
+   "points": 68.5,
+   "ci": [
+    62.6,
+    72.8
+   ]
+  }
+ },
+ "private_half": {
+  "Muse Glimmer 1.5 30B (INT4)": {
+   "points": 80.6,
+   "ci": [
+    75.7,
+    85.5
+   ]
+  },
+  "SOLEMN-10G": {
+   "points": 77.1,
+   "ci": [
+    71.3,
+    82.6
+   ]
+  },
+  "Qwen4-35B-A3B (stock, Q4_K_M)": {
+   "points": 76.4,
+   "ci": [
+    71.6,
+    81.4
+   ]
+  },
+  "Qwen4-35B-A3B-Cyber (unpruned parent, Q4_K_M)": {
+   "points": 75.6,
+   "ci": [
+    70.5,
+    80.7
+   ]
+  },
+  "SOLEMN-8G + DPO1 adapter": {
+   "points": 75.5,
+   "ci": [
+    70.5,
+    80.6
+   ]
+  },
+  "SOLEMN-16G": {
+   "points": 74.4,
+   "ci": [
+    69.4,
+    79.4
+   ]
+  },
+  "SOLEMN-8G (thinking budget 8192)": {
+   "points": 74.2,
+   "ci": [
+    69.2,
+    79.2
+   ]
+  },
+  "SOLEMN-8G": {
+   "points": 72.2,
+   "ci": [
+    65.9,
+    78.0
+   ]
+  },
+  "SOLEMN-7G": {
+   "points": 69.7,
+   "ci": [
+    62.3,
+    76.2
+   ]
+  },
+  "NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M)": {
+   "points": 68.5,
+   "ci": [
+    59.0,
+    75.2
+   ]
+  }
+ }
+}

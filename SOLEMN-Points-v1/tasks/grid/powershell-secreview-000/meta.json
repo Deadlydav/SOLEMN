@@ -1,0 +1,11 @@
+{
+ "id": "powershell-secreview-000",
+ "lang": "powershell",
+ "type": "secreview",
+ "topic": "pipeline and objects",
+ "domain": "backup and file rotation",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

@@ -1,0 +1,10 @@
+{
+ "name": "Muse Glimmer 1.5 30B (INT4)",
+ "solemn_label": "glimmer-v1",
+ "jobs": [
+  "glimmer-v1",
+  "glimmer-v1-ag",
+  "glimmer-v1-grid"
+ ],
+ "outputs": "pass/fail per task"
+}

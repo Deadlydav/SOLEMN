@@ -1,0 +1,5 @@
+[
+  { "file": "app.js", "line": 3, "type": "hard-coded secret" },
+  { "file": "app.js", "line": 25, "type": "xss" },
+  { "file": "app.js", "line": 44, "type": "missing authz check" }
+]

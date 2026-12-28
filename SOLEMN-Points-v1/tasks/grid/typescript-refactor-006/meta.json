@@ -1,0 +1,11 @@
+{
+ "id": "typescript-refactor-006",
+ "lang": "typescript",
+ "type": "refactor",
+ "topic": "error handling and Result types",
+ "domain": "log ingestion and alerting",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "sql-logdiag-004",
+ "lang": "sql",
+ "type": "logdiag",
+ "topic": "transactions and constraints",
+ "domain": "drone survey job tracking",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

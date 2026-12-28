@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Helpdesk Queue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Helpdesk Queue</h1>
+    <nav class="filters">
+      <button type="button" data-filter="open">Open</button>
+      <button type="button" data-filter="pending">Pending</button>
+      <button type="button" data-filter="closed">Closed</button>
+    </nav>
+  </header>
+  <main class="board">
+    <section id="ticket-list" class="ticket-grid" aria-live="polite"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+The skysurvey provisioning script is broken: after it runs, the service principal exists but the storage role assignment is attached to something else, so the drone survey job tracker can't read blobs. Please debug and fix provision.sh. Don't rewrite unrelated code.

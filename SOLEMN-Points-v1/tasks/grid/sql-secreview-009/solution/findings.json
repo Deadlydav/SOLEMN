@@ -1,0 +1,5 @@
+[
+  {"file": "migrations/001_init.sql", "line": 9, "type": "insecure default"},
+  {"file": "migrations/001_init.sql", "line": 40, "type": "weak crypto"},
+  {"file": "migrations/002_seed.sql", "line": 7, "type": "hard-coded secret"}
+]

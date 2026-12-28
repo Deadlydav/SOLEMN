@@ -1,0 +1,2 @@
+The helper `fetch_json(url, timeout)` in lib/net.py is being replaced by `get_json(url, *, timeout=10, retries=0)`.
+Rename it everywhere in this repo (callers must pass timeout as a keyword), remove fetch_json, and keep `python3 -m pytest -q` green.

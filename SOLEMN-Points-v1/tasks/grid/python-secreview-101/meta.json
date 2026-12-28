@@ -1,0 +1,11 @@
+{
+ "id": "python-secreview-101",
+ "lang": "python",
+ "type": "secreview",
+ "topic": "generators and iterators",
+ "domain": "scheduling and calendar",
+ "pass": 1,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

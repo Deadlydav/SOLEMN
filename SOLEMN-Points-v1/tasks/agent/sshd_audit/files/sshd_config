@@ -1,0 +1,13 @@
+Port 2222
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords yes
+X11Forwarding yes
+MaxAuthTries 20
+LoginGraceTime 10m
+UsePAM yes
+AllowGroups sshusers
+Ciphers aes256-gcm@openssh.com,aes128-cbc,3des-cbc
+MACs hmac-sha2-256,hmac-md5
+ClientAliveInterval 0
+PubkeyAuthentication yes

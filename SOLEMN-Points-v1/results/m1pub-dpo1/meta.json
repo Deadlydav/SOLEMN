@@ -1,0 +1,10 @@
+{
+ "name": "SOLEMN-8G + DPO1 adapter",
+ "solemn_label": "m1pub-dpo1",
+ "jobs": [
+  "m1pub-dpo1",
+  "m1pub-dpo1-ag",
+  "m1pub-dpo1-grid"
+ ],
+ "outputs": "full"
+}

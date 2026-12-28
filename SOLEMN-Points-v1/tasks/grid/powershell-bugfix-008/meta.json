@@ -1,0 +1,11 @@
+{
+ "id": "powershell-bugfix-008",
+ "lang": "powershell",
+ "type": "bugfix",
+ "topic": "scheduled admin script with logging",
+ "domain": "IT helpdesk ticketing",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

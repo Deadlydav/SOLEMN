@@ -1,0 +1,8 @@
+{
+  "generated": "2024-05-31T18:00:00Z",
+  "tickets": [
+    { "id": 1041, "subject": "VPN drops every 10 minutes", "requester": "a.reyes", "status": "open", "priority": "high" },
+    { "id": 1042, "subject": "Printer on 3rd floor jams", "requester": "m.okafor", "status": "pending", "priority": "normal" },
+    { "id": 1043, "subject": "Password reset for shared mailbox", "requester": "s.lindqvist", "status": "open", "priority": "normal" }
+  ]
+}

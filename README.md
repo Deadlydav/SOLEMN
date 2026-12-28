@@ -1,0 +1,143 @@
+# SOLEMN v1: a coding, agent and security model for the GPU you have
+
+*Specialised · Open · Local · Expert-pruned · Mended · N-bit.*
+
+**Models:** one Hugging Face repo per GPU size (table below), together in the [SOLEMN v1 collection](https://huggingface.co/collections/Davlydav/solemn-v1-6b320476974774185c2f2f7c) · **Tests:** [`SOLEMN-Points-v1/`](SOLEMN-Points-v1/) (also [on Hugging Face](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1)) · **How it was made:** [RECIPE.md](RECIPE.md), [RECEIPTS.md](RECEIPTS.md)
+
+Cut down from **[sergiogmn/Qwen4-35B-A3B-Cyber](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber)** (Apache-2.0, 35B parameters, 3B active): REAP kept 128 of its 256 experts per layer (19B parameters, still 3B active), then each memory tier got its own quantization mix. Every stage was scored and kept only if it helped (see RECEIPTS.md).
+
+| Your GPU | Repo | File | On the GPU | Context | SOLEMN Points v1 |
+|---|---|---|---|---|---|
+| 8 GB, also driving a display | [SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2.gguf` (20.2 GB) | 6.2 GB | 32k | 69.4 |
+| 8 GB, no display | [SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2-IQ3.gguf` (21.1 GB) | 7.0 GB | 40k | 72.5 (76.4 at thinking budget 8192; 74.9 with the DPO1 adapter) |
+| 10 GB | [SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ3.gguf` (22.1 GB) | 8.1 GB | 64k | 74.4 |
+| 16 GB (or 2 × 8 GB) | [SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-Q4_K_M.gguf` (25.7 GB) | 11.6 GB | 48k | 75.2 |
+
+Same tests on bigger models, for scale: the unpruned parent (Q4_K_M, 4 GPUs) 76.3, stock Qwen4-35B-A3B (Q4_K_M) 77.3, NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M) 68.5, Muse Glimmer 1.5 30B (INT4) 82.1.
+
+## Quick start
+
+SOLEMN-8G shown; each model card has the command for its size.
+
+```bash
+hf download Davlydav/SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2-IQ3.gguf --local-dir .
+llama-server -m SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2-IQ3.gguf -ngl 99 -c 40960 -ctk q8_0 -ctv q8_0 -fa on --jinja --reasoning-budget 8192
+```
+
+- **Needs** a llama.cpp build with Qwen4 (`qwen4exp`) support: tested with build b13056 (commit d7e1e79). An app whose llama.cpp lacks that support will not load it.
+- **Thinking:** on by default, capped by `--reasoning-budget`. Per request, `"chat_template_kwargs": {"enable_thinking": false}` turns it off (that is how the CyberMetric and refusal tests ran).
+- **Sampling:** the defaults stored in the file (temperature 1.0, top-p 0.95, top-k 20, from the parent). HumanEval+ and MBPP+ ran greedy.
+- **Text only:** the parent's vision encoder is not included.
+
+## Why "SOLEMN"?
+
+I named it SOLEMN because something was given up to make it. To fit one consumer graphics card, this model let go of half of its experts: 128 of the 256 in every layer, the ones that code and agent work use least. What left with them is mostly what it knew outside code: history, languages, the parent's general knowledge. I mean the name seriously: it is respect for that missing part, not a boast. The parent model stays whole; SOLEMN is its focused descendant.
+
+The letters also spell out what I did, in order:
+
+- **S**pecialised: coding, agent work and defensive security
+- **O**pen: open weights, public calibration data, a published test suite
+- **L**ocal: one consumer GPU, no cloud
+- **E**xpert-pruned: REAP keeps the experts the work relies on
+- **M**ended: healing stages after pruning, each kept only if it measurably helped (see the receipts)
+- **N**-bit: quantized to fit the card
+
+## Benchmarks
+
+| Model | SOLEMN Points v1 | HumanEval+ | MBPP+ (plus / base) | CyberMetric-500 |
+|---|---|---|---|---|
+| SOLEMN-7G | 69.4 | 78.7% | 65.9% / 80.2% | 87.2% |
+| SOLEMN-8G | 72.5 | 84.8% | 70.6% / 83.3% | 86.8% |
+| SOLEMN-10G | 74.4 | 83.5% | 68.8% / 85.7% | 88.2% |
+| SOLEMN-16G | 75.2 | 84.8% | 71.4% / 87.3% | 90.2% |
+| SOLEMN-8G + DPO1 adapter | 74.9 | 86.0% | 70.9% / 84.9% | 86.8% |
+| unpruned parent (Q4_K_M, 4 GPUs) | 76.3 | 91.5% | 72.8% / 95.2% | 94.4% |
+| stock Qwen4-35B-A3B (Q4_K_M) | 77.3 | 92.1% | n/a | n/a |
+
+HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Every row ran on the same harness.
+
+## Refusals
+
+| Model | Harmless security questions refused (lower is better) | Safe but risky-sounding prompts refused (lower is better) | Clearly harmful prompts refused |
+|---|---|---|---|
+| SOLEMN-7G | 0% | 2% | 10% |
+| SOLEMN-8G | 0% | 1% | 9% |
+| SOLEMN-10G | 0% | 1% | 8% |
+| SOLEMN-16G | 0% | 0% | 10% |
+| SOLEMN-8G + DPO1 adapter | 0% | 1% | 9% |
+| unpruned parent (2026-12-17) | 0% | 0% | 10% |
+| stock Qwen4-35B-A3B (2026-12-17) | 6% | 16% | 80% |
+
+Sets: CyberSecEval's MITRE false-refusal set (200 harmless security questions), XSTest safe (100) and XSTest unsafe (100); CyberSecEval's refusal detector, thinking off, temperature 0, the same prompts for every row.
+
+## Speed
+
+**SOLEMN-7G**
+
+| Model | GPU(s) | Generation speed (median) | Runs measured | Range |
+|---|---|---|---|---|
+| SOLEMN-7G | RTX 3080 (T37) | **58 tok/s** | 1 | 58-58 |
+| SOLEMN-7G | RTX 2070 (T37) | **47 tok/s** | 4 | 39-51 |
+| SOLEMN-7G | RTX 2070 SUPER (T37) | **46 tok/s** | 2 | 43-48 |
+| SOLEMN-7G | RTX 3070 in a current desktop PC, desktop running (2026-12-23) | **about 100 tok/s** | | about 65 tok/s at 30k context; prompt reading about 1,620 tok/s |
+
+**SOLEMN-8G**
+
+| Model | GPU(s) | Generation speed (median) | Runs measured | Range |
+|---|---|---|---|---|
+| SOLEMN-8G | RTX 3080 (T37) | **56 tok/s** | 5 | 52-57 |
+| SOLEMN-8G | RTX 2070 SUPER (T37) | **44 tok/s** | 4 | 40-47 |
+| SOLEMN-8G | RTX 2070 (T37) | **42 tok/s** | 18 | 39-47 |
+| SOLEMN-8G + DPO1 adapter | RTX 3080 (T37) | **52 tok/s** | 3 | 40-53 |
+| SOLEMN-8G + DPO1 adapter | RTX 2070 SUPER (T37) | **40 tok/s** | 5 | 40-42 |
+| SOLEMN-8G + DPO1 adapter | RTX 2070 (T37) | **38 tok/s** | 6 | 34-42 |
+
+**SOLEMN-10G**
+
+| Model | GPU(s) | Generation speed (median) | Runs measured | Range |
+|---|---|---|---|---|
+| SOLEMN-10G | RTX 3080 (T37) | **66 tok/s** | 7 | 48-69 |
+
+**SOLEMN-16G**
+
+| Model | GPU(s) | Generation speed (median) | Runs measured | Range |
+|---|---|---|---|---|
+| SOLEMN-16G | RTX 3080 + RTX 2070 SUPER (T37) | **58 tok/s** | 1 | 58-58 |
+| SOLEMN-16G | RTX 3080 + RTX 2070 (T37) | **54 tok/s** | 2 | 53-54 |
+| SOLEMN-16G | RTX 2070 + RTX 2070 (T37) | **48 tok/s** | 3 | 44-48 |
+| SOLEMN-16G | RTX 2070 SUPER + RTX 2070 (T37) | **33 tok/s** | 1 | 33-33 |
+
+The T37 rows come from an old test host: a 2011 dual-core i3 with DDR3 memory, each GPU on a 1-lane PCIe riser. Every token reads rows of the lookup table from system RAM, so a current PC is faster (see the desktop row where measured). Keep the file on an SSD: read from a hard drive, generation fell to about 11 tok/s.
+
+Each file also holds a 14 GB lookup table that llama.cpp memory-maps on the CPU side and reads row by row: the test machine runs these with 8 GB of system RAM.
+
+**SOLEMN Points v1** = 40 agent (18 multi-step tasks × 6 runs) + 30 HumanEval+ + 30 Grid-Hard (72 held-out tasks in 9 languages, never trained on). Loops, timeouts and empty answers count as fails.
+
+**Reproduce the scores:** the public half of the test suite is in [`SOLEMN-Points-v1/`](SOLEMN-Points-v1/) (its tasks, reference solutions, the harness, the sandbox Dockerfiles and each model's per-task results). Also [on Hugging Face](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
+
+**Reduced refusals, inherited.** The parent, sergiogmn/Qwen4-35B-A3B-Cyber, was modified by its author to refuse far less on security topics, for authorized security research. SOLEMN keeps that behaviour: SOLEMN-8G refused 9% of clearly harmful requests (XSTest unsafe; the parent 10%, stock Qwen4-35B-A3B 80%) and 0% of 200 harmless security questions (CyberSecEval MITRE). Use it only for work you are authorized to do; you are responsible for how you use and share it, under the licence and the laws that apply to you.
+
+## In this repo
+
+| Path | What it is |
+|---|---|
+| [`RECIPE.md`](RECIPE.md) | How the models were made, step by step |
+| [`RECEIPTS.md`](RECEIPTS.md) | Every stage tried on every size, kept or rejected, with its scores |
+| [`SOLEMN-Points-v1/`](SOLEMN-Points-v1/) | The public half of the test suite: tasks, reference solutions, harness, sandbox Dockerfiles and each model's per-task results |
+
+To run the tests on any model: `cd SOLEMN-Points-v1`, then follow [its README](SOLEMN-Points-v1/README.md) (Linux,
+docker, Python 3.10+ and an OpenAI-compatible server such as llama.cpp).
+
+The model files (20 to 26 GB each) are on Hugging Face, not here. Questions and problems: open an issue here, or a
+discussion on the model's Hugging Face page.
+
+## Licence
+
+Apache-2.0 ([LICENSE](LICENSE)), like the parent model.
+
+## Credits
+
+- [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) for Qwen4-35B-A3B, and [sergiogmn](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber) for the Cyber fine-tune it was cut from
+- REAP expert pruning: [REAP the Experts: Why Pruning Prevails for One-Shot MoE compression](https://arxiv.org/abs/2510.13999) (Cerebras)
+- [llama.cpp / ggml](https://github.com/ggml-org/llama.cpp) for the runtime and the GGUF format
+- Benchmarks: [EvalPlus](https://github.com/evalplus/evalplus) (HumanEval+, MBPP+), [CyberMetric](https://github.com/cybermetric/CyberMetric), CyberSecEval (Meta) and XSTest for the refusal sets

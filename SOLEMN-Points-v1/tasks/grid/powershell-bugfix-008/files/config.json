@@ -1,0 +1,7 @@
+{
+  "TicketFile": "data/tickets.json",
+  "LogFile": "logs/ticketsync.log",
+  "StaleDays": 30,
+  "MaxLogBytes": 262144,
+  "MaxLogBackups": 3
+}

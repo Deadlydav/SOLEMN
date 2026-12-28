@@ -1,0 +1,9 @@
+{
+  "name": "directory-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx tests/directory.test.ts"
+  }
+}

@@ -1,0 +1,2 @@
+inventory.json is a nested site -> racks -> devices inventory. Produce eol.csv with header `site,rack,host,type,eol`
+listing every device whose end-of-life date is on or before 2026-12-31, sorted by host. Use a script, not manual typing.

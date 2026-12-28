@@ -1,0 +1,3 @@
+Write rotate.sh: usage `./rotate.sh DIR N`. DIR holds backups named backup-YYYYMMDD-HHMM.tar.gz (other files may be present).
+Keep the N newest backups by the date in the NAME (not mtime), delete older backups, never touch other files.
+Print one line per deleted file: `deleted <name>`. Exit 2 with a usage message if arguments are missing or N is not a positive integer.

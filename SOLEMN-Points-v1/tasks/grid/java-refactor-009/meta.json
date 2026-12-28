@@ -1,0 +1,11 @@
+{
+ "id": "java-refactor-009",
+ "lang": "java",
+ "type": "refactor",
+ "topic": "Optional",
+ "domain": "REST API for a todo/notes app",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

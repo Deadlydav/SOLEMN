@@ -1,0 +1,11 @@
+{
+ "id": "web-refactor-001",
+ "lang": "web",
+ "type": "refactor",
+ "topic": "CSS layout (flexbox and grid)",
+ "domain": "backup and file rotation",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "powershell-secreview-100",
+ "lang": "powershell",
+ "type": "secreview",
+ "topic": "pipeline and objects",
+ "domain": "authentication and sessions",
+ "pass": 1,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

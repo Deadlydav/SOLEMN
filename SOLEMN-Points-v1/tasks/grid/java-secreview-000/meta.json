@@ -1,0 +1,11 @@
+{
+ "id": "java-secreview-000",
+ "lang": "java",
+ "type": "secreview",
+ "topic": "classes, interfaces and records",
+ "domain": "CSV import/export pipeline",
+ "pass": 0,
+ "generator": "or-dsv41flash",
+ "valid": true,
+ "why": "ok"
+}

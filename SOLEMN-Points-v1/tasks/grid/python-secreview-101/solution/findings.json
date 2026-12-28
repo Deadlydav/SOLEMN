@@ -1,0 +1,5 @@
+[
+  {"file": "calendar_app/store.py", "line": 13, "type": "path_traversal"},
+  {"file": "calendar_app/store.py", "line": 20, "type": "unsafe_deserialization"},
+  {"file": "calendar_app/export.py", "line": 10, "type": "hardcoded_secret"}
+]

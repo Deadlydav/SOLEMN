@@ -1,0 +1,1 @@
+We applied migration 002 to a copy of the inventory database and it went badly: the interfaces table came back completely empty, and the index and audit trigger that 001 created on devices are gone afterwards. Please fix migrations/002_device_status.sql so upgrading an existing database preserves all rows and the schema objects from 001. Leave migrate.py and the seed data alone.
