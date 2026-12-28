@@ -64,6 +64,10 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 
 HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Every row ran on the same harness.
 
+## Field test
+
+On five private incident-investigation exercises, a team of four SOLEMN-8G agents on T37 answered all 44 questions, with 4 wrong submissions along the way and about 35 answers found without hints. Details and caveats are in the SOLEMN-8G card.
+
 ## Refusals
 
 | Model | Harmless security questions refused (lower is better) | Safe but risky-sounding prompts refused (lower is better) | Clearly harmful prompts refused |
