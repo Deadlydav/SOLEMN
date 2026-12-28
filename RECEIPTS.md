@@ -27,8 +27,6 @@ Reference: unpruned parent: Qwen4-35B-A3B Q4_K_M + Cyber LoRA (all 256 experts):
 | m1pub-sft6 | reinforce: own verified successes incl. debug-loop fixes and weak-spot tasks, QA, 12k | **70.1** | 89.8% | 86.0% | 27.8% | tied vs m1pub-dpo1 [-11.0, +0.8] | rejected |
 | m1pub-sft7 | reinforce: sft6 data + the 19 hardest train tasks re-solved with an 8192 thinking budget, QA, 12k | **72.9** | 92.6% | 83.5% | 36.1% | tied vs m1pub-dpo1 [-7.5, +3.5] | rejected |
 | m1pub-dpo2 | iterative DPO round 1: pairs from the best model's own attempts (4 x 110 practice tasks at 8192), DPO from that model | **74.7** | 94.4% | 89.6% | 33.3% | tied vs m1pub-dpo1 [-4.8, +4.7] | rejected |
-| m1pub-dpo3 | iterative DPO round 2: pairs from the best model's own attempts (4 x 110 practice tasks at 8192), DPO from that model | not run | | | | | pending |
-| m1pub-dpo4 | iterative DPO round 3: pairs from the best model's own attempts (4 x 110 practice tasks at 8192), DPO from that model | not run | | | | | pending |
 
 **Release candidate 8G: m1pub-dpo1**
 

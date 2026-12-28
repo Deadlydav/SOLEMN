@@ -44,9 +44,11 @@ The letters also spell out what I did, in order:
 
 ## Where it was made
 
-SOLEMN was made at home, on T37: an old crypto-mining rig I turned into an AI server. It is named after its mining board, a BTC-T37. Its CPU is a laptop i3 more than ten years old (2 cores at 1.5 GHz), it has one 8 GB stick of DDR3 memory, and each of its four GPUs gets a single PCIe 2.0 lane: an RTX 3080 (10 GB), an RTX 2070 SUPER and two RTX 2070s (8 GB each).
+I built SOLEMN in twelve days, at home, for an old machine: T37, a BTC-T37 crypto-mining rig I turned into an AI server, with four spare GPUs that were gathering dust (an RTX 3080, an RTX 2070 SUPER and two RTX 2070s). Its CPU is a laptop i3 more than ten years old, it has 8 GB of DDR3 memory, and each GPU gets a single PCIe 2.0 lane.
 
-The full model ran across all four cards. I wanted a coding, agent and security assistant that fits on one, so the sizes follow T37's cards: 8 GB for a 2070, 10 GB for the 3080, 16 GB for two 8 GB cards. The 7 GB build is for my desktop's RTX 3070, which also drives the screen. The tests ran on T37, and the training on that desktop 3070.
+I couldn't find a model that did the coding, agent and security work I needed on one of those cards; the full model ran across all four. So I cut it down to the sizes I have: 8 GB for a 2070, 10 GB for the 3080, 16 GB for two 8 GB cards together, and 7 GB for my desktop's RTX 3070, which also drives the screen.
+
+Then T37's four cards worked as a small LLM workforce, often all at once: testing every candidate, and attempting practice tasks to produce the training data my desktop 3070 trained on. My gate rejected eleven of the twelve training attempts; one adapter passed. Now T37 runs four of these models at the same time, one per card.
 
 ## Benchmarks
 
