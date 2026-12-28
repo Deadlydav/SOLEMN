@@ -42,6 +42,12 @@ The letters also spell out what I did, in order:
 - **M**ended: healing stages after pruning, each kept only if it measurably helped (see the receipts)
 - **N**-bit: quantized to fit the card
 
+## Where it was made
+
+SOLEMN was made at home, on T37: an old crypto-mining rig I turned into an AI server. It is named after its mining board, a BTC-T37. Its CPU is a laptop i3 more than ten years old (2 cores at 1.5 GHz), it has one 8 GB stick of DDR3 memory, and each of its four GPUs gets a single PCIe 2.0 lane: an RTX 3080 (10 GB), an RTX 2070 SUPER and two RTX 2070s (8 GB each).
+
+The full model ran across all four cards. I wanted a coding, agent and security assistant that fits on one, so the sizes follow T37's cards: 8 GB for a 2070, 10 GB for the 3080, 16 GB for two 8 GB cards. The 7 GB build is for my desktop's RTX 3070, which also drives the screen. The tests ran on T37, and the training on that desktop 3070.
+
 ## Benchmarks
 
 | Model | SOLEMN Points v1 | HumanEval+ | MBPP+ (plus / base) | CyberMetric-500 |
@@ -107,7 +113,7 @@ Sets: CyberSecEval's MITRE false-refusal set (200 harmless security questions), 
 | SOLEMN-16G | RTX 2070 + RTX 2070 (T37) | **48 tok/s** | 3 | 44-48 |
 | SOLEMN-16G | RTX 2070 SUPER + RTX 2070 (T37) | **33 tok/s** | 1 | 33-33 |
 
-The T37 rows come from an old test host: a 2011 dual-core i3 with DDR3 memory, each GPU on a 1-lane PCIe riser. Every token reads rows of the lookup table from system RAM, so a current PC is faster (see the desktop row where measured). Keep the file on an SSD: read from a hard drive, generation fell to about 11 tok/s.
+The T37 rows come from an old test host (see Where it was made): a laptop i3 more than ten years old, DDR3 memory, each GPU on a single PCIe 2.0 lane. Every token reads rows of the lookup table from system RAM, so a current PC is faster (see the desktop row where measured). Keep the file on an SSD: read from a hard drive, generation fell to about 11 tok/s.
 
 Each file also holds a 14 GB lookup table that llama.cpp memory-maps on the CPU side and reads row by row: the test machine runs these with 8 GB of system RAM.
 
