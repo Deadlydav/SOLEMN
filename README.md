@@ -80,6 +80,8 @@ Sets: CyberSecEval's MITRE false-refusal set (200 harmless security questions), 
 
 ## Speed
 
+Measured on T37, the old mining rig described in Where it was made, which holds these speeds back: each GPU gets a single PCIe 2.0 lane (about 500 MB/s, where a current desktop slot carries 16 to 32 GB/s), the CPU is a laptop i3 more than ten years old, and its 8 GB of RAM holds only part of the 14 GB lookup table. On a current PC the same files run faster: SOLEMN-7G ran at about 100 tok/s on a desktop RTX 3070, against 46 to 58 tok/s on T37's cards, the 3080 included.
+
 **SOLEMN-7G**
 
 | Model | GPU(s) | Generation speed (median) | Runs measured | Range |
@@ -115,7 +117,7 @@ Sets: CyberSecEval's MITRE false-refusal set (200 harmless security questions), 
 | SOLEMN-16G | RTX 2070 + RTX 2070 (T37) | **48 tok/s** | 3 | 44-48 |
 | SOLEMN-16G | RTX 2070 SUPER + RTX 2070 (T37) | **33 tok/s** | 1 | 33-33 |
 
-The T37 rows come from an old test host (see Where it was made): a laptop i3 more than ten years old, DDR3 memory, each GPU on a single PCIe 2.0 lane. Every token reads rows of the lookup table from system RAM, so a current PC is faster (see the desktop row where measured). Keep the file on an SSD: read from a hard drive, generation fell to about 11 tok/s.
+Keep the file on an SSD: every token reads rows of the 14 GB lookup table, and read from a hard drive, generation fell to about 11 tok/s.
 
 Each file also holds a 14 GB lookup table that llama.cpp memory-maps on the CPU side and reads row by row: the test machine runs these with 8 GB of system RAM.
 
