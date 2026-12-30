@@ -6,14 +6,14 @@
 
 Cut down from **[sergiogmn/Qwen4-35B-A3B-Cyber](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber)** (Apache-2.0, 35B parameters, 3B active): REAP kept 128 of its 256 experts per layer (19B parameters, still 3B active), then each memory tier got its own quantization mix. Every stage was scored and kept only if it helped (see RECEIPTS.md).
 
-| Your GPU | Repo | File | On the GPU | Context | HumanEval+ | SOLEMN Points v1 |
+| Your GPU | Repo | File | On the GPU | Context | HumanEval+ | Agent tasks |
 |---|---|---|---|---|---|---|
-| 8 GB, also driving a display | [SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2.gguf` (20.2 GB) | 6.2 GB | 32k | 78.7% | 69.4 |
-| 8 GB, no display | [SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2-IQ3.gguf` (21.1 GB) | 7.0 GB | 40k | 84.8% | 72.5 (76.4 at thinking budget 8192; 74.9 with the DPO1 adapter) |
-| 10 GB | [SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ3.gguf` (22.1 GB) | 8.1 GB | 64k | 83.5% | 74.4 |
-| 16 GB (or 2 × 8 GB) | [SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-Q4_K_M.gguf` (25.7 GB) | 11.6 GB | 48k | 84.8% | 75.2 |
+| 8 GB, also driving a display | [SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-7G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2.gguf` (20.2 GB) | 6.2 GB | 32k | 78.7% | 91.7% |
+| 8 GB, no display | [SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2-IQ3.gguf` (21.1 GB) | 7.0 GB | 40k | 84.8% | 92.6% (97.2% at thinking budget 8192; 93.5% with the DPO1 adapter) |
+| 10 GB | [SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-10G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ3.gguf` (22.1 GB) | 8.1 GB | 64k | 83.5% | 97.2% |
+| 16 GB (or 2 × 8 GB) | [SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF](https://huggingface.co/Davlydav/SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF) | `SOLEMN-16G-Qwen4-35B-A3B-Cyber-REAP-19B-Q4_K_M.gguf` (25.7 GB) | 11.6 GB | 48k | 84.8% | 95.4% |
 
-Same tests on bigger models, for scale: the unpruned parent (Q4_K_M, 4 GPUs) 76.3, stock Qwen4-35B-A3B (Q4_K_M) 77.3, NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M) 68.5, Muse Glimmer 1.5 30B (INT4) 82.1.
+Same agent tasks on bigger models, for scale: the unpruned parent (Q4_K_M, 4 GPUs) 98.1%, stock Qwen4-35B-A3B (Q4_K_M) 99.1%, NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_K_M) 91.7%, Muse Glimmer 1.5 30B (INT4) 99.1%.
 
 ## Quick start
 
@@ -52,17 +52,25 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 
 ## Benchmarks
 
-| Model | HumanEval+ | MBPP+ (plus / base) | CyberMetric-500 | SOLEMN Points v1 (my own suite) |
+| Model | HumanEval+ | MBPP+ (plus / base) | CyberMetric-500 | Agent tasks (my own test) |
 |---|---|---|---|---|
-| SOLEMN-7G | 78.7% | 65.9% / 80.2% | 87.2% | 69.4 |
-| SOLEMN-8G | 84.8% | 70.6% / 83.3% | 86.8% | 72.5 |
-| SOLEMN-10G | 83.5% | 68.8% / 85.7% | 88.2% | 74.4 |
-| SOLEMN-16G | 84.8% | 71.4% / 87.3% | 90.2% | 75.2 |
-| SOLEMN-8G + DPO1 adapter | 86.0% | 70.9% / 84.9% | 86.8% | 74.9 |
-| unpruned parent (Q4_K_M, 4 GPUs) | 91.5% | 72.8% / 95.2% | 94.4% | 76.3 |
-| stock Qwen4-35B-A3B (Q4_K_M) | 92.1% | n/a | n/a | 77.3 |
+| SOLEMN-7G | 78.7% | 65.9% / 80.2% | 87.2% | 91.7% |
+| SOLEMN-8G | 84.8% | 70.6% / 83.3% | 86.8% | 92.6% |
+| SOLEMN-10G | 83.5% | 68.8% / 85.7% | 88.2% | 97.2% |
+| SOLEMN-16G | 84.8% | 71.4% / 87.3% | 90.2% | 95.4% |
+| SOLEMN-8G + DPO1 adapter | 86.0% | 70.9% / 84.9% | 86.8% | 93.5% |
+| unpruned parent (Q4_K_M, 4 GPUs) | 91.5% | 72.8% / 95.2% | 94.4% | 98.1% |
+| stock Qwen4-35B-A3B (Q4_K_M) | 92.1% | n/a | n/a | 99.1% |
 
-HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Every row ran on the same harness. The first three are public benchmarks that other models report too: use those to compare. SOLEMN Points v1 is my own suite (agent tasks, HumanEval+ and held-out practical tasks), published as [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
+HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Every row ran on the same harness. Agent tasks: 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; public tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
+
+**Security knowledge and general knowledge**
+
+| Model | CTIBench MCQ | CTIBench CVE → CWE | CTIBench CVSS (mean error, lower is better) | CTIBench ATT&CK (F1) | MMLU-Pro |
+|---|---|---|---|---|---|
+| SOLEMN-8G | 62.9% | 55.2% | 1.35 | 0.60 | 32.6% |
+
+CTIBench (all four parts, 2,500 / 1,000 / 1,000 / 60 items) and MMLU-Pro (all 12,032 questions, zero-shot chain of thought): temperature 0, thinking off, 2,048 answer tokens, the strict end of the usual settings (MMLU-Pro's original local-model setting). Answers that loop or don't finish count as wrong (SOLEMN-8G: 12% of MMLU-Pro answers). MMLU-Pro measures general knowledge, which this model gave up to fit: it is shown so you can see the trade. The unpruned parent and the other sizes are next, on the same settings.
 
 ## Field test
 
@@ -134,7 +142,7 @@ Keep the file on an SSD: every token reads rows of the 14 GB lookup table, and r
 
 Each file also holds a 14 GB lookup table that llama.cpp memory-maps on the CPU side and reads row by row: the test machine runs these with 8 GB of system RAM.
 
-**SOLEMN Points v1** = 40 agent (18 multi-step tasks × 6 runs) + 30 HumanEval+ + 30 Grid-Hard (72 held-out tasks in 9 languages, never trained on). Loops, timeouts and empty answers count as fails.
+**Agent tasks** = 18 multi-step tool tasks × 6 runs in OpenCode. The receipts also use an internal gate score (SOLEMN Points v1 = 40 agent + 30 HumanEval+ + 30 Grid-Hard, 72 held-out tasks in 9 languages, never trained on) only to decide which stage to keep; compare models on the public benchmarks. Loops, timeouts and empty answers count as fails.
 
 **Reproduce the scores:** the public half of the test suite is in [`SOLEMN-Points-v1/`](SOLEMN-Points-v1/) (its tasks, reference solutions, the harness, the sandbox Dockerfiles and each model's per-task results). Also [on Hugging Face](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
 
