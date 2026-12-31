@@ -64,11 +64,13 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 
 HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Every row ran on the same harness. Agent tasks: 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; public tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
 
-**Security knowledge and general knowledge**
+**Tool calling, security knowledge and general knowledge**
 
-| Model | CTIBench MCQ | CTIBench CVE → CWE | CTIBench CVSS (mean error, lower is better) | CTIBench ATT&CK (F1) | MMLU-Pro |
-|---|---|---|---|---|---|
-| SOLEMN-8G | 62.9% | 55.2% | 1.35 | 0.60 | 32.6% |
+| Model | BFCL tool calls | CTIBench MCQ | CTIBench CVE → CWE | CTIBench CVSS (mean error, lower is better) | CTIBench ATT&CK (F1) | MMLU-Pro |
+|---|---|---|---|---|---|---|
+| SOLEMN-8G | 75.4% | 62.9% | 55.2% | 1.35 | 0.60 | 32.6% |
+
+BFCL: the 1,240 single-turn tasks (simple, multiple, parallel, parallel multiple, irrelevance), native tool calls through llama.cpp's chat template, thinking off, temperature 0. Breakdown for SOLEMN-8G: simple calls 91.8%, parallel calls 77.5%, deciding not to call a tool when none fits 40.8%.
 
 CTIBench (all four parts, 2,500 / 1,000 / 1,000 / 60 items) and MMLU-Pro (all 12,032 questions, zero-shot chain of thought): temperature 0, thinking off, 2,048 answer tokens, the strict end of the usual settings (MMLU-Pro's original local-model setting). Answers that loop or don't finish count as wrong (SOLEMN-8G: 12% of MMLU-Pro answers). MMLU-Pro measures general knowledge, which this model gave up to fit: it is shown so you can see the trade. The unpruned parent and the other sizes are next, on the same settings.
 
