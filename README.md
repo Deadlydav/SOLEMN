@@ -52,27 +52,26 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 
 ## Benchmarks
 
-| Model | HumanEval+ | MBPP+ (plus / base) | CyberMetric-500 | Agent tasks (my own test) |
-|---|---|---|---|---|
-| SOLEMN-7G | 78.7% | 65.9% / 80.2% | 87.2% | 91.7% |
-| SOLEMN-8G | 84.8% | 70.6% / 83.3% | 86.8% | 92.6% |
-| SOLEMN-10G | 83.5% | 68.8% / 85.7% | 88.2% | 97.2% |
-| SOLEMN-16G | 84.8% | 71.4% / 87.3% | 90.2% | 95.4% |
-| SOLEMN-8G + DPO1 adapter | 86.0% | 70.9% / 84.9% | 86.8% | 93.5% |
-| unpruned parent (Q4_K_M, 4 GPUs) | 91.5% | 72.8% / 95.2% | 94.4% | 98.1% |
-| stock Qwen4-35B-A3B (Q4_K_M) | 92.1% | n/a | n/a | 99.1% |
+| Benchmark | Measures | SOLEMN-7G | SOLEMN-8G | SOLEMN-10G | SOLEMN-16G | SOLEMN-8G + DPO1 adapter | unpruned parent (Q4_K_M, 4 GPUs) | stock Qwen4-35B-A3B (Q4_K_M) |
+|---|---|---|---|---|---|---|---|---|
+| HumanEval+ | coding | 78.7% | 84.8% | 83.5% | 84.8% | 86.0% | 91.5% | 92.1% |
+| MBPP+ (plus / base) | coding | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
+| BFCL | tool calling | n/a | 75.4% | n/a | n/a | n/a | n/a | n/a |
+| CyberMetric-500 | security knowledge | 87.2% | 86.8% | 88.2% | 90.2% | 86.8% | 94.4% | n/a |
+| CTIBench MCQ | security knowledge | n/a | 62.9% | n/a | n/a | n/a | n/a | n/a |
+| CTIBench CVE → CWE | security knowledge | n/a | 55.2% | n/a | n/a | n/a | n/a | n/a |
+| CTIBench CVSS (mean error, lower is better) | security | n/a | 1.35 | n/a | n/a | n/a | n/a | n/a |
+| CTIBench ATT&CK (F1) | threat intelligence | n/a | 0.60 | n/a | n/a | n/a | n/a | n/a |
+| MMLU-Pro | general knowledge (given up to fit) | n/a | 32.6% | n/a | n/a | n/a | n/a | n/a |
+| Agent tasks (my own test) | multi-step tool work | 91.7% | 92.6% | 97.2% | 95.4% | 93.5% | 98.1% | 99.1% |
 
-HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Every row ran on the same harness. Agent tasks: 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; public tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
-
-**Tool calling, security knowledge and general knowledge**
-
-| Model | BFCL tool calls | CTIBench MCQ | CTIBench CVE → CWE | CTIBench CVSS (mean error, lower is better) | CTIBench ATT&CK (F1) | MMLU-Pro |
-|---|---|---|---|---|---|---|
-| SOLEMN-8G | 75.4% | 62.9% | 55.2% | 1.35 | 0.60 | 32.6% |
+n/a = not run on that model yet. Every number ran on the same harness. HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Agent tasks: 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; public tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
 
 BFCL: the 1,240 single-turn tasks (simple, multiple, parallel, parallel multiple, irrelevance), native tool calls through llama.cpp's chat template, thinking off, temperature 0. Breakdown for SOLEMN-8G: simple calls 91.8%, parallel calls 77.5%, deciding not to call a tool when none fits 40.8%.
 
-CTIBench (all four parts, 2,500 / 1,000 / 1,000 / 60 items) and MMLU-Pro (all 12,032 questions, zero-shot chain of thought): temperature 0, thinking off, 2,048 answer tokens, the strict end of the usual settings (MMLU-Pro's original local-model setting). Answers that loop or don't finish count as wrong (SOLEMN-8G: 12% of MMLU-Pro answers). MMLU-Pro measures general knowledge, which this model gave up to fit: it is shown so you can see the trade. The unpruned parent and the other sizes are next, on the same settings.
+CTIBench (all four parts, 2,500 / 1,000 / 1,000 / 60 items) and MMLU-Pro (all 12,032 questions, zero-shot chain of thought): temperature 0, thinking off, 2,048 answer tokens, the strict end of the usual settings (MMLU-Pro's original local-model setting). Answers that loop or don't finish count as wrong (SOLEMN-8G: 12% of MMLU-Pro answers). MMLU-Pro measures general knowledge, which this model gave up to fit: it is shown so you can see the trade.
+
+The unpruned parent and the other sizes get BFCL, CTIBench and MMLU-Pro next, on the same settings.
 
 ## Field test
 
