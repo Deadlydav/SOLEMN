@@ -52,27 +52,29 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 
 ## Benchmarks
 
-| Benchmark | Measures | SOLEMN-7G | SOLEMN-8G | SOLEMN-10G | SOLEMN-16G | SOLEMN-8G + DPO1 adapter | unpruned parent (Q4_K_M, 4 GPUs) | stock Qwen4-35B-A3B (Q4_K_M) |
-|---|---|---|---|---|---|---|---|---|
-| HumanEval+ | coding | 78.7% | 84.8% | 83.5% | 84.8% | 86.0% | 91.5% | 92.1% |
-| MBPP+ (plus / base) | coding | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
-| LiveCodeBench v6 | coding (contest problems) | n/a | 32.0% | n/a | n/a | n/a | n/a | n/a |
-| BFCL | tool calling | n/a | 75.4% | n/a | n/a | n/a | n/a | n/a |
-| CyberMetric-500 | security knowledge | 87.2% | 86.8% | 88.2% | 90.2% | 86.8% | 94.4% | n/a |
-| CTIBench MCQ | security knowledge | n/a | 62.9% | n/a | n/a | n/a | n/a | n/a |
-| CTIBench CVE → CWE | security knowledge | n/a | 55.2% | n/a | n/a | n/a | n/a | n/a |
-| CTIBench CVSS (mean error, lower is better) | security | n/a | 1.35 | n/a | n/a | n/a | n/a | n/a |
-| CTIBench ATT&CK (F1) | threat intelligence | n/a | 0.60 | n/a | n/a | n/a | n/a | n/a |
-| MMLU-Pro | general knowledge (given up to fit) | n/a | 32.6% | n/a | n/a | n/a | n/a | n/a |
-| Agent tasks (my own test) | multi-step tool work | 91.7% | 92.6% | 97.2% | 95.4% | 93.5% | 98.1% | 99.1% |
+| Benchmark | Measures | SOLEMN-7G | SOLEMN-8G | SOLEMN-10G | SOLEMN-16G | SOLEMN-8G, 32k budget † | SOLEMN-8G + DPO1 adapter | unpruned parent (Q4_K_M, 4 GPUs) | stock Qwen4-35B-A3B (Q4_K_M) |
+|---|---|---|---|---|---|---|---|---|---|
+| HumanEval+ | coding | 78.7% | 84.8% | 83.5% | 84.8% | n/a | 86.0% | 91.5% | 92.1% |
+| MBPP+ (plus / base) | coding | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | n/a | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
+| LiveCodeBench v6 | coding (contest problems) | n/a | 32.0% | n/a | n/a | 33.1% | n/a | n/a | n/a |
+| BFCL | tool calling | n/a | 75.4% | n/a | n/a | 79.4% | n/a | n/a | n/a |
+| CyberMetric-500 | security knowledge | 87.2% | 86.8% | 88.2% | 90.2% | n/a | 86.8% | 94.4% | n/a |
+| CTIBench MCQ | security knowledge | n/a | 62.9% | n/a | n/a | n/a | n/a | n/a | n/a |
+| CTIBench CVE → CWE | security knowledge | n/a | 55.2% | n/a | n/a | n/a | n/a | n/a | n/a |
+| CTIBench CVSS (mean error, lower is better) | security | n/a | 1.35 | n/a | n/a | n/a | n/a | n/a | n/a |
+| CTIBench ATT&CK (F1) | threat intelligence | n/a | 0.60 | n/a | n/a | n/a | n/a | n/a | n/a |
+| MMLU-Pro | general knowledge (given up to fit) | n/a | 32.6% | n/a | n/a | n/a | n/a | n/a | n/a |
+| Agent tasks (my own test) | multi-step tool work | 91.7% | 92.6% | 97.2% | 95.4% | n/a | 93.5% | 98.1% | 99.1% |
 
 n/a = not run on that model yet. Every number ran on the same harness. HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Agent tasks: 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; public tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
 
-LiveCodeBench v6: its 175 newest problems ("test6", contests from January to April 2025: the base model may have seen some of them), the benchmark's own prompt and code extraction, thinking on with a 4096 budget, greedy, one answer per problem, tests run in a network-less container. Breakdown for SOLEMN-8G: easy 86.1%, medium 28.8%, hard 5.0%.
+LiveCodeBench v6: its 175 newest problems ("test6", contests from January to April 2025: the base model may have seen some of them), the benchmark's own prompt and code extraction, thinking on with a 4096 budget, greedy, one answer per problem, tests run in a network-less container. Breakdown for SOLEMN-8G: easy 86.1%, medium 28.8%, hard 5.0%. Breakdown for SOLEMN-8G, 32k budget †: easy 90.7%, medium 32.7%, hard 2.5%.
 
-BFCL: the 1,240 single-turn tasks (simple, multiple, parallel, parallel multiple, irrelevance), native tool calls through llama.cpp's chat template, thinking off, temperature 0. Breakdown for SOLEMN-8G: simple calls 91.8%, parallel calls 77.5%, deciding not to call a tool when none fits 40.8%.
+BFCL: the 1,240 single-turn tasks (simple, multiple, parallel, parallel multiple, irrelevance), native tool calls through llama.cpp's chat template, thinking off, temperature 0. Breakdown for SOLEMN-8G: simple calls 91.8%, parallel calls 77.5%, deciding not to call a tool when none fits 40.8%. Breakdown for SOLEMN-8G, 32k budget †: simple calls 92.0%, parallel calls 88.0%, deciding not to call a tool when none fits 39.6%.
 
 CTIBench (all four parts, 2,500 / 1,000 / 1,000 / 60 items) and MMLU-Pro (all 12,032 questions, zero-shot chain of thought): temperature 0, thinking off, 2,048 answer tokens, the strict end of the usual settings (MMLU-Pro's original local-model setting). Answers that loop or don't finish count as wrong (SOLEMN-8G: 12% of MMLU-Pro answers). MMLU-Pro measures general knowledge, which this model gave up to fit: it is shown so you can see the trade.
+
+† 32k budget: the same file run again with room to think, since labs usually report with about 32k output tokens. Thinking on everywhere, BFCL included, capped at 16,384 thinking tokens, answers up to 32,768 tokens, everything else unchanged. The other columns use the strict settings described here. n/a in that column = still running (CTIBench, MMLU-Pro) or not run at 32k. Without the thinking cap the model often thought until it was cut off and scored lower, so the cap stays.
 
 Stock Qwen4 and the other sizes get LiveCodeBench, BFCL, CTIBench and MMLU-Pro next, on the same settings.
 
