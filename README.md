@@ -24,10 +24,13 @@ hf download Davlydav/SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-GGUF SOLEMN-8G-Qwen4
 llama-server -m SOLEMN-8G-Qwen4-35B-A3B-Cyber-REAP-19B-IQ2-IQ3.gguf -ngl 99 -c 40960 -ctk q8_0 -ctv q8_0 -fa on --jinja --reasoning-budget 8192
 ```
 
-- **Needs** a llama.cpp build with Qwen4 (`qwen4exp`) support: tested with build b13056 (commit d7e1e79). An app whose llama.cpp lacks that support will not load it.
-- **Thinking:** on by default, capped by `--reasoning-budget`. Per request, `"chat_template_kwargs": {"enable_thinking": false}` turns it off (that is how the CyberMetric and refusal tests ran).
-- **Sampling:** the defaults stored in the file (temperature 1.0, top-p 0.95, top-k 20, from the parent). HumanEval+ and MBPP+ ran greedy.
-- **Text only:** the parent's vision encoder is not included.
+| Setting | Recommended |
+|---|---|
+| llama.cpp | a build with Qwen4 (`qwen4exp`) support; tested with b13056 (commit d7e1e79) |
+| Thinking | on; `--reasoning-budget 8192` for agent work (more thinking fills the context, see [Agents](#agents-and-thinking-budget)); off per request with `"chat_template_kwargs": {"enable_thinking": false}` |
+| Sampling | the defaults stored in the file (temperature 1.0, top-p 0.95, top-k 20) |
+| System RAM / disk | the file holds a 14 GB lookup table that stays CPU-side and is memory-mapped (8 GB of RAM is enough); keep mmap on and the file on an SSD (from a hard drive: ~11 tok/s) |
+| File | 21.1 GB on disk, 7.0 GB on the GPU; routed experts IQ2_XXS (layers 0-14), IQ2_S (15-24) and IQ3_XXS (25-39), chosen by measured KL divergence; text only |
 
 ## Why "SOLEMN"?
 
@@ -52,31 +55,34 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 
 ## Benchmarks
 
-| Benchmark | Measures | SOLEMN-7G | SOLEMN-8G | SOLEMN-10G | SOLEMN-16G | SOLEMN-8G, 32k budget † | SOLEMN-8G + DPO1 adapter | unpruned parent (Q4_K_M, 4 GPUs) | stock Qwen4-35B-A3B (Q4_K_M) |
-|---|---|---|---|---|---|---|---|---|---|
-| HumanEval+ | coding | 78.7% | 84.8% | 83.5% | 84.8% | n/a | 86.0% | 91.5% | 92.1% |
-| MBPP+ (plus / base) | coding | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | n/a | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
-| LiveCodeBench v6 | coding (contest problems) | n/a | 32.0% | n/a | n/a | 33.1% | n/a | n/a | n/a |
-| BFCL | tool calling | n/a | 75.4% | n/a | n/a | 79.4% | n/a | n/a | n/a |
-| CyberMetric-500 | security knowledge | 87.2% | 86.8% | 88.2% | 90.2% | 89.8% | 86.8% | 94.4% | n/a |
-| CTIBench MCQ | security knowledge | n/a | 62.9% | n/a | n/a | 67.8% | n/a | n/a | n/a |
-| CTIBench CVE → CWE | security knowledge | n/a | 55.2% | n/a | n/a | 58.9% | n/a | n/a | n/a |
-| CTIBench CVSS (mean error, lower is better) | security | n/a | 1.35 | n/a | n/a | 1.54 | n/a | n/a | n/a |
-| CTIBench ATT&CK (F1) | threat intelligence | n/a | 0.60 | n/a | n/a | 0.67 | n/a | n/a | n/a |
-| MMLU-Pro | general knowledge (given up to fit) | n/a | 32.6% | n/a | n/a | n/a | n/a | n/a | n/a |
-| Agent tasks (my own test) | multi-step tool work | 91.7% | 92.6% | 97.2% | 95.4% | n/a | 93.5% | 98.1% | 99.1% |
+| Benchmark | SOLEMN-7G | SOLEMN-8G | SOLEMN-10G | SOLEMN-16G | SOLEMN-8G, 32k budget † | SOLEMN-8G + DPO1 adapter | unpruned parent (Q4_K_M, 4 GPUs) | stock Qwen4-35B-A3B (Q4_K_M) |
+|---|---|---|---|---|---|---|---|---|
+| HumanEval+ | 78.7% | 84.8% | 83.5% | 84.8% | n/a | 86.0% | 91.5% | 92.1% |
+| MBPP+ (plus / base) | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | n/a | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
+| LiveCodeBench v6 (easy / medium / hard) | n/a | 32.0% (86.1 / 28.8 / 5) | n/a | n/a | 33.1% (90.7 / 32.7 / 2.5) | n/a | n/a | n/a |
+| BFCL (simple / parallel / no-call) | n/a | 75.4% (92 / 78 / 41) | n/a | n/a | 79.4% (92 / 88 / 40) | n/a | n/a | n/a |
+| CyberMetric-500 | 87.2% | 86.8% | 88.2% | 90.2% | 89.8% | 86.8% | 94.4% | n/a |
+| CTIBench MCQ | n/a | 62.9% | n/a | n/a | 67.8% | n/a | n/a | n/a |
+| CTIBench CVE → CWE | n/a | 55.2% | n/a | n/a | 58.9% | n/a | n/a | n/a |
+| CTIBench CVSS (mean error, lower is better) | n/a | 1.35 | n/a | n/a | 1.54 | n/a | n/a | n/a |
+| CTIBench ATT&CK (F1) | n/a | 0.60 | n/a | n/a | 0.67 | n/a | n/a | n/a |
+| MMLU-Pro (general knowledge) | n/a | 32.6% | n/a | n/a | n/a | n/a | n/a | n/a |
+| Agent tasks (my own test) | 91.7% | 92.6% | 97.2% | 95.4% | n/a | 93.5% | 98.1% | 99.1% |
 
-n/a = not run on that model yet. Every number ran on the same harness. HumanEval+ and MBPP+: EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens. CyberMetric-500: the dataset's own prompt, temperature 0, thinking off. Agent tasks: 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; public tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
+All on the same harness; n/a = not run yet. Parent and stock: Q4_K_M across 4 GPUs. † 32k: the same file with room to think (thinking on everywhere, capped at 16,384 tokens, answers up to 32,768), the way labs usually report; the strict columns use the settings below.
 
-LiveCodeBench v6: its 175 newest problems ("test6", contests from January to April 2025: the base model may have seen some of them), the benchmark's own prompt and code extraction, thinking on with a 4096 budget, greedy, one answer per problem, tests run in a network-less container. Breakdown for SOLEMN-8G: easy 86.1%, medium 28.8%, hard 5.0%. Breakdown for SOLEMN-8G, 32k budget †: easy 90.7%, medium 32.7%, hard 2.5%.
+<details><summary>How each benchmark was run</summary>
 
-BFCL: the 1,240 single-turn tasks (simple, multiple, parallel, parallel multiple, irrelevance), native tool calls through llama.cpp's chat template, thinking off, temperature 0. Breakdown for SOLEMN-8G: simple calls 91.8%, parallel calls 77.5%, deciding not to call a tool when none fits 40.8%. Breakdown for SOLEMN-8G, 32k budget †: simple calls 92.0%, parallel calls 88.0%, deciding not to call a tool when none fits 39.6%.
+- **HumanEval+, MBPP+:** EvalPlus 0.3.1, greedy, thinking budget 4096, answers up to 32k tokens.
+- **LiveCodeBench v6:** the 175 newest problems (test6, contests January-April 2025, possibly seen by the base model), the benchmark's prompt and code extraction, thinking budget 4096, greedy, tests in a network-less container.
+- **BFCL:** the 1,240 single-turn tasks, native tool calls through llama.cpp's chat template, thinking off, temperature 0.
+- **CyberMetric-500:** the dataset's prompt, temperature 0, thinking off.
+- **CTIBench** (2,500 / 1,000 / 1,000 / 60 items): temperature 0, thinking off, 2,048 answer tokens.
+- **MMLU-Pro** (12,032 questions, zero-shot CoT): temperature 0, thinking off, 2,048 answer tokens (its original local-model setting).
+- **Agent tasks:** 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
+- Loops, timeouts and unfinished answers count as wrong everywhere.
 
-CTIBench (all four parts, 2,500 / 1,000 / 1,000 / 60 items) and MMLU-Pro (all 12,032 questions, zero-shot chain of thought): temperature 0, thinking off, 2,048 answer tokens, the strict end of the usual settings (MMLU-Pro's original local-model setting). Answers that loop or don't finish count as wrong (SOLEMN-8G: 12% of MMLU-Pro answers). MMLU-Pro measures general knowledge, which this model gave up to fit: it is shown so you can see the trade.
-
-† 32k budget: the same file run again with room to think, since labs usually report with about 32k output tokens. Thinking on everywhere, BFCL included, capped at 16,384 thinking tokens, answers up to 32,768 tokens, everything else unchanged. The other columns use the strict settings described here. n/a in that column = still running (MMLU-Pro, HumanEval+, MBPP+) or not run at 32k. Without the thinking cap the model often thought until it was cut off and scored lower, so the cap stays.
-
-Stock Qwen4 and the other sizes get LiveCodeBench, BFCL, CTIBench and MMLU-Pro next, on the same settings.
+</details>
 
 ## Field test
 
@@ -174,7 +180,4 @@ Apache-2.0 ([LICENSE](LICENSE)), like the parent model.
 
 ## Credits
 
-- [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) for Qwen4-35B-A3B, and [sergiogmn](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber) for the Cyber fine-tune it was cut from
-- REAP expert pruning: [REAP the Experts: Why Pruning Prevails for One-Shot MoE compression](https://arxiv.org/abs/2510.13999) (Cerebras)
-- [llama.cpp / ggml](https://github.com/ggml-org/llama.cpp) for the runtime and the GGUF format
-- Benchmarks: [EvalPlus](https://github.com/evalplus/evalplus) (HumanEval+, MBPP+), [CyberMetric](https://github.com/cybermetric/CyberMetric), CyberSecEval (Meta) and XSTest for the refusal sets
+[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Qwen4-35B-A3B), [sergiogmn](https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber) (the Cyber fine-tune), [REAP](https://arxiv.org/abs/2510.13999) (Cerebras), [llama.cpp / ggml](https://github.com/ggml-org/llama.cpp), [EvalPlus](https://github.com/evalplus/evalplus), [CyberMetric](https://github.com/cybermetric/CyberMetric), CyberSecEval (Meta) and XSTest.
