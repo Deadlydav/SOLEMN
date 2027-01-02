@@ -79,7 +79,7 @@ All on the same harness; n/a = not run yet. Parent and stock: Q4_K_M across 4 GP
 - **CyberMetric-500:** the dataset's prompt, temperature 0, thinking off.
 - **CTIBench** (2,500 / 1,000 / 1,000 / 60 items): temperature 0, thinking off, 2,048 answer tokens.
 - **MMLU-Pro** (12,032 questions, zero-shot CoT): temperature 0, thinking off, 2,048 answer tokens (its original local-model setting).
-- **Agent tasks:** 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; tasks and per-task results in [SOLEMN-Points-v1](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
+- **Agent tasks:** 18 multi-step tool tasks in OpenCode (read, edit, run and verify in a sandbox), 6 runs each; tasks and per-task results in [the agent task suite](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
 - Loops, timeouts and unfinished answers count as wrong everywhere.
 
 </details>
@@ -154,7 +154,7 @@ Keep the file on an SSD: every token reads rows of the 14 GB lookup table, and r
 
 Each file also holds a 14 GB lookup table that llama.cpp memory-maps on the CPU side and reads row by row: the test machine runs these with 8 GB of system RAM.
 
-**Agent tasks** = 18 multi-step tool tasks × 6 runs in OpenCode. The receipts also use an internal gate score (SOLEMN Points v1 = 40 agent + 30 HumanEval+ + 30 Grid-Hard, 72 held-out tasks in 9 languages, never trained on) only to decide which stage to keep; compare models on the public benchmarks. Loops, timeouts and empty answers count as fails.
+**Agent tasks** = 18 multi-step tool tasks × 6 runs in OpenCode. Loops, timeouts and empty answers count as fails.
 
 **Reproduce the scores:** the public half of the test suite is in [`SOLEMN-Points-v1/`](SOLEMN-Points-v1/) (its tasks, reference solutions, the harness, the sandbox Dockerfiles and each model's per-task results). Also [on Hugging Face](https://huggingface.co/datasets/Davlydav/SOLEMN-Points-v1).
 
