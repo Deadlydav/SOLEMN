@@ -6,5 +6,5 @@
   "reap16-base-ag",
   "reap16-base-grid"
  ],
- "outputs": "full"
+ "outputs": "pass/fail per task"
 }

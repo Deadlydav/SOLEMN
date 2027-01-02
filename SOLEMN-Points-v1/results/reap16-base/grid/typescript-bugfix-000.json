@@ -1,21 +1,4 @@
 {
  "id": "typescript-bugfix-000",
- "model": "reap16-base",
- "reasoning": "Three bugs:\n\n1. isAdmin: `|| user.role === \"member\"` should be removed.\n2. addUserToGroup: missing `if (!group) return false;` check.\n3. removeUserFromGroup: `idx <= 0` should be `idx < 0`.\n\nAlso note \"addUserToGroup links both sides\" test expects listMembers deepEqual [\"u1\"] \u2014 fine.\n\nLet me write fixed directory.ts.\n\nAlso note: in addUserToGroup, the order \u2014 push to group.members then user.groups. Fine.\n\nShould addUserToGroup also handle case where user already in group? Not needed.\n\nWrite the full file.",
- "content": "Three bugs: `isAdmin` treats members as admins, `addUserToGroup` doesn't guard against a missing group (crashes on `group.members`), and `removeUserFromGroup` skips index 0 (`idx <= 0` should be `idx < 0`).\n\n### src/directory.ts\n```\nimport { Group, GroupId, Role, User, UserId } from \"./types\";\n\nexport class Directory {\n  private users = new Map<UserId, User>();\n  private groups = new Map<GroupId, Group>();\n\n  addUser(user: User): void {\n    this.users.set(user.id, user);\n  }\n\n  addGroup(group: Group): void {\n    this.groups.set(group.id, group);\n  }\n\n  getUser(id: UserId): User | undefined {\n    return this.users.get(id);\n  }\n\n  getGroup(id: GroupId): Group | undefined {\n    return this.groups.get(id);\n  }\n\n  hasRole(id: UserId, role: Role): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === role;\n  }\n\n  isAdmin(id: UserId): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === \"admin\";\n  }\n\n  addUserToGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    if (!user) return false;\n    const group = this.groups.get(groupId);\n    if (!group) return false;\n    if (!group.members.includes(userId)) {\n      group.members.push(userId);\n    }\n    if (!user.groups.includes(groupId)) {\n      user.groups.push(groupId);\n    }\n    return true;\n  }\n\n  removeUserFromGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    const group = this.groups.get(groupId);\n    if (!user || !group) return false;\n    const idx = group.members.indexOf(userId);\n    if (idx < 0) return false;\n    group.members.splice(idx, 1);\n    const gidx = user.groups.indexOf(groupId);\n    if (gidx >= 0) user.groups.splice(gidx, 1);\n    return true;\n  }\n\n  listMembers(groupId: GroupId): UserId[] {\n    const group = this.groups.get(groupId);\n    if (!group) return [];\n    return group.members.slice();\n  }\n\n  getGroupsOfUser(userId: UserId): GroupId[] {\n    const user = this.users.get(userId);\n    if (!user) return [];\n    return user.groups.slice();\n  }\n}\n```",
- "finish_reason": "stop",
- "usage": {
-  "completion_tokens": 736,
-  "prompt_tokens": 1334,
-  "total_tokens": 2070,
-  "prompt_tokens_details": {
-   "cached_tokens": 13
-  }
- },
- "secs": 15.3,
- "files_changed": [
-  "src/directory.ts"
- ],
- "pass": true,
- "check_tail": "ok - isAdmin only for admin role\nok - addUserToGroup rejects unknown ids\nok - addUserToGroup keeps both sides in sync\nok - removeUserFromGroup removes the first member\nok - removeUserFromGroup is false when not a member\nok - listMembers on unknown group is empty\nall hidden checks passed\n"
+ "pass": true
 }

@@ -6,5 +6,5 @@
   "m1pub-b8192-ag",
   "m1pub-b8192-grid"
  ],
- "outputs": "full"
+ "outputs": "pass/fail per task"
 }

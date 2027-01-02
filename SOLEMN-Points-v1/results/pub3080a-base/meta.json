@@ -6,5 +6,5 @@
   "pub3080a-base-ag",
   "pub3080a-base-grid"
  ],
- "outputs": "full"
+ "outputs": "pass/fail per task"
 }

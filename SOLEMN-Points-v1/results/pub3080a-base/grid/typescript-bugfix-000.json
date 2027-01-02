@@ -1,21 +1,4 @@
 {
  "id": "typescript-bugfix-000",
- "model": "pub3080a-base",
- "reasoning": "The bugs:\n\n1. `isAdmin` returns true for \"member\" \u2014 should only be \"admin\".\n2. `addUserToGroup` doesn't check group existence before `group.members.push` \u2014 need `if (!group) return false;`.\n3. `removeUserFromGroup` uses `idx <= 0` \u2014 should be `idx === -1` (or `< 0`).\n\nLet me write the fixed directory.ts.\n\nOnly src/directory.ts changed. Provide full content.",
- "content": "Only `src/directory.ts` needs changes \u2014 three bugs there:\n\n1. **`isAdmin`** counted `\"member\"` as an admin (should match only `\"admin\"`).\n2. **`addUserToGroup`** dereferenced the group before verifying it exists, so an unknown group id threw (or worse) instead of returning `false`.\n3. **`removeUserFromGroup`** used `idx <= 0`, which meant index `0` (the first member) was treated as \"not found\", so removing the first member failed.\n\n### src/directory.ts\n```\nimport { Group, GroupId, Role, User, UserId } from \"./types\";\n\nexport class Directory {\n  private users = new Map<UserId, User>();\n  private groups = new Map<GroupId, Group>();\n\n  addUser(user: User): void {\n    this.users.set(user.id, user);\n  }\n\n  addGroup(group: Group): void {\n    this.groups.set(group.id, group);\n  }\n\n  getUser(id: UserId): User | undefined {\n    return this.users.get(id);\n  }\n\n  getGroup(id: GroupId): Group | undefined {\n    return this.groups.get(id);\n  }\n\n  hasRole(id: UserId, role: Role): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === role;\n  }\n\n  isAdmin(id: UserId): boolean {\n    const user = this.users.get(id);\n    if (!user) return false;\n    return user.role === \"admin\";\n  }\n\n  addUserToGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    if (!user) return false;\n    const group = this.groups.get(groupId);\n    if (!group) return false;\n    if (!group.members.includes(userId)) {\n      group.members.push(userId);\n    }\n    if (!user.groups.includes(groupId)) {\n      user.groups.push(groupId);\n    }\n    return true;\n  }\n\n  removeUserFromGroup(userId: UserId, groupId: GroupId): boolean {\n    const user = this.users.get(userId);\n    const group = this.groups.get(groupId);\n    if (!user || !group) return false;\n    const idx = group.members.indexOf(userId);\n    if (idx < 0) return false;\n    group.members.splice(idx, 1);\n    const gidx = user.groups.indexOf(groupId);\n    if (gidx >= 0) user.groups.splice(gidx, 1);\n    return true;\n  }\n\n  listMembers(groupId: GroupId): UserId[] {\n    const group = this.groups.get(groupId);\n    if (!group) return [];\n    return group.members.slice();\n  }\n\n  getGroupsOfUser(userId: UserId): GroupId[] {\n    const user = this.users.get(userId);\n    if (!user) return [];\n    return user.groups.slice();\n  }\n}\n```\n\nSummary of fixes:\n\n- `isAdmin`: now returns `true` only for `role === \"admin\"` (members/g Guests are not admins).\n- `addUserToGroup`: guards `if (!group) return false;` before touching `group.members`, and avoids duplicate pushes on the group side.\n- `removeUserFromGroup`: the membership lookup check is now `idx < 0` (so index `0` is a valid removal), while the reverse-link removal still uses `gidx >= 0`.\n\nRun `npm test` (i.e. `tsx tests/directory.test.ts`) and all four checks should pass, printing `all tests passed`.",
- "finish_reason": "stop",
- "usage": {
-  "completion_tokens": 901,
-  "prompt_tokens": 1334,
-  "total_tokens": 2235,
-  "prompt_tokens_details": {
-   "cached_tokens": 13
-  }
- },
- "secs": 15.0,
- "files_changed": [
-  "src/directory.ts"
- ],
- "pass": true,
- "check_tail": "ok - isAdmin only for admin role\nok - addUserToGroup rejects unknown ids\nok - addUserToGroup keeps both sides in sync\nok - removeUserFromGroup removes the first member\nok - removeUserFromGroup is false when not a member\nok - listMembers on unknown group is empty\nall hidden checks passed\n"
+ "pass": true
 }

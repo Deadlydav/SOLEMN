@@ -76,8 +76,8 @@ Other settings make a different protocol: report them as such.
 
 `results/` holds every model on the SOLEMN model cards in the harness's own format (public half), and
 `results/points.json` the three scores of each. `python -m solemn_points score results/*` recomputes the public-half
-column exactly. SOLEMN models include their full answers; reference models from other publishers include pass/fail per
-task only.
+column exactly. Every model, SOLEMN included, is published as pass/fail per task only; the full answers of the SOLEMN models are
+available on request.
 
 ## The tasks
 
