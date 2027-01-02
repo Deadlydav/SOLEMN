@@ -66,7 +66,7 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 | CTIBench CVE → CWE | n/a | 55.2% | n/a | n/a | 58.9% | n/a | n/a | n/a |
 | CTIBench CVSS (mean error, lower is better) | n/a | 1.35 | n/a | n/a | 1.54 | n/a | n/a | n/a |
 | CTIBench ATT&CK (F1) | n/a | 0.60 | n/a | n/a | 0.67 | n/a | n/a | n/a |
-| MMLU-Pro (general knowledge) | n/a | 32.6% | n/a | n/a | n/a | n/a | n/a | n/a |
+| MMLU-Pro (general knowledge) | n/a | 32.6% | n/a | n/a | 37.9% | n/a | n/a | n/a |
 | Agent tasks (my own test) | 91.7% | 92.6% | 97.2% | 95.4% | n/a | 93.5% | 98.1% | 99.1% |
 
 All on the same harness; n/a = not run yet. Parent and stock: Q4_K_M across 4 GPUs. † 32k: the same file with room to think (thinking on everywhere, capped at 16,384 tokens, answers up to 32,768), the way labs usually report; the strict columns use the settings below.
