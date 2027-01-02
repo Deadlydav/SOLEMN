@@ -57,8 +57,8 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 
 | Benchmark | SOLEMN-7G | SOLEMN-8G | SOLEMN-10G | SOLEMN-16G | SOLEMN-8G, 32k budget † | SOLEMN-8G + DPO1 adapter | unpruned parent (Q4_K_M, 4 GPUs) | stock Qwen4-35B-A3B (Q4_K_M) |
 |---|---|---|---|---|---|---|---|---|
-| HumanEval+ | 78.7% | 84.8% | 83.5% | 84.8% | n/a | 86.0% | 91.5% | 92.1% |
-| MBPP+ (plus / base) | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | n/a | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
+| HumanEval+ | 78.7% | 84.8% | 83.5% | 84.8% | 87.2% | 86.0% | 91.5% | 92.1% |
+| MBPP+ (plus / base) | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | 70.4% / 83.3% | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
 | LiveCodeBench v6 (easy / medium / hard) | n/a | 32.0% (86.1 / 28.8 / 5) | n/a | n/a | 33.1% (90.7 / 32.7 / 2.5) | n/a | n/a | n/a |
 | BFCL (simple / parallel / no-call) | n/a | 75.4% (92 / 78 / 41) | n/a | n/a | 79.4% (92 / 88 / 40) | n/a | n/a | n/a |
 | CyberMetric-500 | 87.2% | 86.8% | 88.2% | 90.2% | 89.8% | 86.8% | 94.4% | n/a |
