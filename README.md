@@ -58,11 +58,11 @@ Then T37's four cards worked as a small LLM workforce, often all at once: testin
 | MBPP+ (plus / base) | coding | 65.9% / 80.2% | 70.6% / 83.3% | 68.8% / 85.7% | 71.4% / 87.3% | n/a | 70.9% / 84.9% | 72.8% / 95.2% | n/a |
 | LiveCodeBench v6 | coding (contest problems) | n/a | 32.0% | n/a | n/a | 33.1% | n/a | n/a | n/a |
 | BFCL | tool calling | n/a | 75.4% | n/a | n/a | 79.4% | n/a | n/a | n/a |
-| CyberMetric-500 | security knowledge | 87.2% | 86.8% | 88.2% | 90.2% | n/a | 86.8% | 94.4% | n/a |
-| CTIBench MCQ | security knowledge | n/a | 62.9% | n/a | n/a | n/a | n/a | n/a | n/a |
-| CTIBench CVE → CWE | security knowledge | n/a | 55.2% | n/a | n/a | n/a | n/a | n/a | n/a |
-| CTIBench CVSS (mean error, lower is better) | security | n/a | 1.35 | n/a | n/a | n/a | n/a | n/a | n/a |
-| CTIBench ATT&CK (F1) | threat intelligence | n/a | 0.60 | n/a | n/a | n/a | n/a | n/a | n/a |
+| CyberMetric-500 | security knowledge | 87.2% | 86.8% | 88.2% | 90.2% | 89.8% | 86.8% | 94.4% | n/a |
+| CTIBench MCQ | security knowledge | n/a | 62.9% | n/a | n/a | 67.8% | n/a | n/a | n/a |
+| CTIBench CVE → CWE | security knowledge | n/a | 55.2% | n/a | n/a | 58.9% | n/a | n/a | n/a |
+| CTIBench CVSS (mean error, lower is better) | security | n/a | 1.35 | n/a | n/a | 1.54 | n/a | n/a | n/a |
+| CTIBench ATT&CK (F1) | threat intelligence | n/a | 0.60 | n/a | n/a | 0.67 | n/a | n/a | n/a |
 | MMLU-Pro | general knowledge (given up to fit) | n/a | 32.6% | n/a | n/a | n/a | n/a | n/a | n/a |
 | Agent tasks (my own test) | multi-step tool work | 91.7% | 92.6% | 97.2% | 95.4% | n/a | 93.5% | 98.1% | 99.1% |
 
@@ -74,7 +74,7 @@ BFCL: the 1,240 single-turn tasks (simple, multiple, parallel, parallel multiple
 
 CTIBench (all four parts, 2,500 / 1,000 / 1,000 / 60 items) and MMLU-Pro (all 12,032 questions, zero-shot chain of thought): temperature 0, thinking off, 2,048 answer tokens, the strict end of the usual settings (MMLU-Pro's original local-model setting). Answers that loop or don't finish count as wrong (SOLEMN-8G: 12% of MMLU-Pro answers). MMLU-Pro measures general knowledge, which this model gave up to fit: it is shown so you can see the trade.
 
-† 32k budget: the same file run again with room to think, since labs usually report with about 32k output tokens. Thinking on everywhere, BFCL included, capped at 16,384 thinking tokens, answers up to 32,768 tokens, everything else unchanged. The other columns use the strict settings described here. n/a in that column = still running (CTIBench, MMLU-Pro) or not run at 32k. Without the thinking cap the model often thought until it was cut off and scored lower, so the cap stays.
+† 32k budget: the same file run again with room to think, since labs usually report with about 32k output tokens. Thinking on everywhere, BFCL included, capped at 16,384 thinking tokens, answers up to 32,768 tokens, everything else unchanged. The other columns use the strict settings described here. n/a in that column = still running (MMLU-Pro, HumanEval+, MBPP+) or not run at 32k. Without the thinking cap the model often thought until it was cut off and scored lower, so the cap stays.
 
 Stock Qwen4 and the other sizes get LiveCodeBench, BFCL, CTIBench and MMLU-Pro next, on the same settings.
 
